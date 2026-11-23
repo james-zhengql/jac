@@ -4655,6 +4655,24 @@ graph import client.targets.react_native {
 }
 
 graph import compiler {
+    frontend.unitree ++> passes.tool_usage_pass {
+        Ability, AstSymbolNode, AtomTrailer, BinaryExpr, Expr, FuncCall, Import,
+        ImplDef, KWPair, ListVal, Literal, Module, ModuleItem, MultiString, Name,
+        ReturnStmt, String, Token, ToolLocation, ToolLocationSource, ToolUsage,
+        TupleVal, UniNode, import_chain_of
+    }
+    driver.pipeline_types ++> [
+        passes.tool_usage_pass { AnalysisFact, PassContract },
+        tests.test_tool_usage { AnalysisFact, CompilationProduct },
+    ]
+    driver.pipeline ++> tests.test_tool_usage { require }
+    driver.program ++> tests.test_tool_usage { JacProgram }
+    frontend.constant ++> passes.tool_usage_pass { Tokens as Tok }
+    types.types ++> passes.tool_usage_pass { ClassType }
+    symbol_utils ++> passes.tool_usage_pass {
+        imported_module_name, resolve_expr_symbol, resolved_callee
+    }
+    passes.tool_usage_pass --> driver.pipeline.analysis_passes { ToolUsagePass }
     backends.es ++> tools.lang_tools { es_node_to_dict }
     backends.es --> tests.xbackend_equiv { EsastGenPass }
     backends.es.backends.registry ++> driver.build_services.CompilerBuildServices.client_runtime_basename {
@@ -11139,6 +11157,7 @@ graph import compiler.frontend.parser {
 }
 
 graph import compiler.passes {
+    context ++> tool_usage_pass { TreePass }
     capability_check_pass ++> placement_pass.build_native_legality {
         native_capability_demotion_owner,
         native_capability_violations

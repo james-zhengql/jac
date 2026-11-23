@@ -39,5 +39,9 @@ glob `by = JacRuntime.`by,
          'register_llm_call_hook',
          'unregister_llm_call_hook',
          'dispatch_batch',
-         'mark_serialize'
+         'mark_serialize',
+         'tool_location'
      ];
+
+"""Declare tool location for static analysis while preserving the callable."""
+def:pub tool_location(location: str) -> any;

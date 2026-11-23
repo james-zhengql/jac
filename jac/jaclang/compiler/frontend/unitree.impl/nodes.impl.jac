@@ -1602,6 +1602,7 @@ impl Module.postinit -> None {
     self.ct_file_deps = [];
     self.ct_body_deps = [];
     self.ct_def_deps = [];
+    self.tool_usages = [];
     self.rc_last_use = {};
     self.rc_scope_cleanup = {};
     _rc_move_in: set[int] = set();

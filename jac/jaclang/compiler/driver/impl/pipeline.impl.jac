@@ -66,10 +66,14 @@ impl flow_passes(request: ProductRequest) -> PassSchedule {
 }
 
 impl analysis_passes(request: ProductRequest) -> PassSchedule {
+    import from jaclang.compiler.passes.tool_usage_pass { ToolUsagePass }
+
+
     return [
         RegionInferPass,
         VariantAgreementPass,
         TypeCheckPass,
+        ToolUsagePass,
         StaticAnalysisPass,
         AccessCheckPass,
         OwnershipCheckPass,

@@ -486,6 +486,28 @@ node SubTag[T](UniNode) {
     def __repr__ -> str;
 }
 
+enum ToolLocation {
+    LOCAL = "local",
+    EXTERNAL_API = "external_api",
+    UNKNOWN = "unknown"
+}
+
+enum ToolLocationSource {
+    INFERRED = "inferred",
+    AUTHOR_DECLARED = "author_declared",
+    UNKNOWN = "unknown"
+}
+
+obj ToolUsage {
+    has caller: Ability,
+        expression: Expr,
+        dynamic_list: bool = False,
+        target: Ability | None = None,
+        description: str | None = None,
+        location: ToolLocation = ToolLocation.UNKNOWN,
+        location_source: ToolLocationSource = ToolLocationSource.UNKNOWN;
+}
+
 node Module(AstDocNode, UniScopeNode) {
     def set_code_context(context: CodeContext) -> None;
 
@@ -509,6 +531,7 @@ node Module(AstDocNode, UniScopeNode) {
         ct_def_deps: list[tuple[str, str]] postinit,
         native_viols_reported: bool = False,
         client_viols_reported: bool = False,
+        tool_usages: list[ToolUsage] postinit,
         rc_last_use: dict[int, list[str]] postinit,
         rc_scope_cleanup: dict[int, list[str]] postinit,
         rc_move_in: set[int] postinit,
