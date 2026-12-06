@@ -1,0 +1,38 @@
+name: Compiler Effect Tests
+
+on:
+  push:
+    branches: [feature/compiler-effect-analysis]
+
+permissions:
+  contents: read
+
+jobs:
+  compiler-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Zig 0.16.0
+        uses: mlugg/setup-zig@v2
+        with:
+          version: "0.16.0"
+
+      - name: Build Jac compiler
+        working-directory: jac
+        run: |
+          zig build fetch-llvm
+          zig build fetch-bun
+          zig build -Ddev -Dpayload-progress
+          ./zig-out/bin/jac native build stubcat
+
+      - name: Test Zhengqing's original analysis
+        working-directory: jac
+        run: ./zig-out/bin/jac test jaclang/compiler/tests/test_tool_usage.jac
+
+      - name: Test compiler effect analysis
+        working-directory: jac
+        run: ./zig-out/bin/jac test jaclang/compiler/tests/test_tool_effect.jac
