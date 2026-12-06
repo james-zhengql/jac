@@ -74,6 +74,12 @@ impl ToolUsagePass.record_tool(caller: Ability, tool: Expr) -> None {
             }
         }
     }
+    if target is not None {
+        effect, reads, writes = self._declared_effect(target);
+        usage.effect = effect;
+        usage.reads = reads;
+        usage.writes = writes;
+    }
     self.module.tool_usages.append(usage);
 }
 
@@ -235,4 +241,58 @@ impl ToolUsagePass._infer_location(target: Ability, seen: set[int]) -> ToolLocat
     } finally {
         seen.remove(id(target));
     }
+}
+
+
+impl ToolUsagePass._declared_effect(target: Ability) -> tuple[ToolEffect, list[str], list[str]] {
+    for decor in target.decorators or [] {
+        if not isinstance(decor, FuncCall)
+            or self._imported_callable(decor.target) != "jaclang.byllm.lib.tool_effect" {
+            continue;
+        }
+        args = decor.params or [];
+        if not args or not isinstance(args[0], (String, MultiString))
+            or not self._is_simple_expr(args[0]) {
+            return (ToolEffect.UNKNOWN, [], []);
+        }
+        kind = args[0].lit_value;
+        reads: list[str] = [];
+        writes: list[str] = [];
+        for arg in args[1:] {
+            if not isinstance(arg, KWPair) or not isinstance(arg.key, Name)
+                or not isinstance(arg.value, (ListVal, TupleVal)) {
+                return (ToolEffect.UNKNOWN, [], []);
+            }
+            resources: list[str] = [];
+            for item in arg.value.values {
+                if not isinstance(item, (String, MultiString))
+                    or not self._is_simple_expr(item) {
+                    return (ToolEffect.UNKNOWN, [], []);
+                }
+                resource = item.lit_value;
+                if not isinstance(resource, str) or not resource {
+                    return (ToolEffect.UNKNOWN, [], []);
+                }
+                resources.append(resource);
+            }
+            if arg.key.value == "reads" {
+                reads = resources;
+            } elif arg.key.value == "writes" {
+                writes = resources;
+            } else {
+                return (ToolEffect.UNKNOWN, [], []);
+            }
+        }
+        if kind == "pure" and not reads and not writes {
+            return (ToolEffect.PURE, [], []);
+        }
+        if kind == "read_only" and reads and not writes {
+            return (ToolEffect.READ_ONLY, reads, []);
+        }
+        if kind == "write" and writes {
+            return (ToolEffect.WRITE, reads, writes);
+        }
+        return (ToolEffect.UNKNOWN, [], []);
+    }
+    return (ToolEffect.UNKNOWN, [], []);
 }

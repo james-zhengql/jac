@@ -4658,14 +4658,17 @@ graph import compiler {
     frontend.unitree ++> passes.tool_usage_pass {
         Ability, AstSymbolNode, AtomTrailer, BinaryExpr, Expr, FuncCall, Import,
         ImplDef, KWPair, ListVal, Literal, Module, ModuleItem, MultiString, Name,
-        ReturnStmt, String, Token, ToolLocation, ToolLocationSource, ToolUsage,
+        ReturnStmt, String, Token, ToolEffect, ToolLocation, ToolLocationSource, ToolUsage,
         TupleVal, UniNode, import_chain_of
     }
     driver.pipeline_types ++> [
         passes.tool_usage_pass { AnalysisFact, PassContract },
         tests.test_tool_usage { AnalysisFact, CompilationProduct },
+        tests.test_tool_effect { AnalysisFact, CompilationProduct },
     ]
     driver.pipeline ++> tests.test_tool_usage { require }
+    driver.pipeline ++> tests.test_tool_effect { require }
+    driver.program ++> tests.test_tool_effect { JacProgram }
     driver.program ++> tests.test_tool_usage { JacProgram }
     frontend.constant ++> passes.tool_usage_pass { Tokens as Tok }
     types.types ++> passes.tool_usage_pass { ClassType }
