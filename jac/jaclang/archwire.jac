@@ -4658,7 +4658,7 @@ graph import compiler {
     frontend.unitree ++> passes.tool_usage_pass {
         Ability, AstSymbolNode, AtomTrailer, BinaryExpr, Expr, FuncCall, Import,
         ImplDef, KWPair, ListVal, Literal, Module, ModuleItem, MultiString, Name,
-        ReturnStmt, String, Token, ToolEffect, ToolLocation, ToolLocationSource, ToolUsage,
+        ReturnStmt, String, Token, ToolLocation, ToolLocationSource, ToolUsage,
         TupleVal, UniNode, import_chain_of
     }
     driver.pipeline_types ++> [

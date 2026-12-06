@@ -11,7 +11,6 @@ walker ToolUsagePass(TreePass) {
     def _tool_list_argument(expr: Expr) -> Expr | None;
     def _imported_callable(expr: Expr) -> str;
     def _declared_location(target: Ability) -> ToolLocation;
-    def _declared_effect(target: Ability) -> tuple[ToolEffect, list[str], list[str]];
     def _is_simple_expr(expr: Expr) -> bool;
     def _infer_location(target: Ability, seen: set[int]) -> ToolLocation;
     def _call_location(call: FuncCall, seen: set[int]) -> ToolLocation;

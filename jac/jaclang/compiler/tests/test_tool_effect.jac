@@ -27,7 +27,7 @@ def ask() -> str by model(tools=[add, get_inventory, set_inventory, unknown_tool
         assert require(program, module, CompilationProduct.ANALYSIS);
         usages = module.tool_usages;
         assert len(usages) == 4;
-        assert [(usage.effect.value, usage.reads, usage.writes) for usage in usages] == [
+        assert [(usage.effect, usage.reads, usage.writes) for usage in usages] == [
             ("pure", [], []),
             ("read_only", ["inventory:{item}"], []),
             ("write", ["inventory:{item}"], ["inventory:{item}"]),
@@ -54,7 +54,7 @@ def ask() -> str by model(tools=[no_dependency, contradictory, no_annotation]);
         );
         assert require(program, module, CompilationProduct.IR);
         assert require(program, module, CompilationProduct.ANALYSIS);
-        assert [u.effect.value for u in module.tool_usages] == [
+        assert [u.effect for u in module.tool_usages] == [
             "unknown", "unknown", "unknown"
         ];
     }
