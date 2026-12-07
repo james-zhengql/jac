@@ -12,6 +12,7 @@ walker ToolUsagePass(TreePass) {
     def _imported_callable(expr: Expr) -> str;
     def _declared_location(target: Ability) -> ToolLocation;
     def _is_simple_expr(expr: Expr) -> bool;
+    def _has_opaque_decorator(target: Ability | ImplDef) -> bool;
     def _infer_location(target: Ability, seen: set[int]) -> ToolLocation;
     def _call_location(call: FuncCall, seen: set[int]) -> ToolLocation;
     def record_tool(caller: Ability, tool: Expr) -> None;

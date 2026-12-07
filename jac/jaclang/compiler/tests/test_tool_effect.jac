@@ -11,10 +11,11 @@ test "effect declarations attach resource metadata to registered tools" {
         path = os.path.join(temp_dir, "effects.jac");
         module = program.parse_str(
             """import from jaclang.byllm.lib { tool_effect as cache_effect }
+import from urllib.request { urlopen as fetch }
 @cache_effect("pure")
 def add(a: int, b: int) -> int { return a + b; }
 @cache_effect("read_only", reads=["inventory:{item}"])
-def get_inventory(item: str) -> int { return 1; }
+def get_inventory(item: str) -> any { return fetch(item); }
 @cache_effect("write", reads=["inventory:{item}"], writes=["inventory:{item}"])
 def set_inventory(item: str, value: int) -> int { return value; }
 def unknown_tool() -> str { return "unknown"; }
@@ -27,6 +28,10 @@ def ask() -> str by model(tools=[add, get_inventory, set_inventory, unknown_tool
         assert require(program, module, CompilationProduct.ANALYSIS);
         usages = module.tool_usages;
         assert len(usages) == 4;
+        assert usages[0].location.value == "local";
+        assert usages[0].location_source.value == "inferred";
+        assert usages[1].location.value == "external_api";
+        assert usages[1].location_source.value == "inferred";
         assert [(usage.effect, usage.reads, usage.writes) for usage in usages] == [
             ("pure", [], []),
             ("read_only", ["inventory:{item}"], []),

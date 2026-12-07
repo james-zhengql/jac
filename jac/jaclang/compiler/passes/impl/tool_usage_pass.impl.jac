@@ -251,6 +251,16 @@ impl ToolUsagePass._is_simple_expr(expr: Expr) -> bool {
     return False;
 }
 
+impl ToolUsagePass._has_opaque_decorator(target: Ability | ImplDef) -> bool {
+    for decor in target.decorators or [] {
+        if not isinstance(decor, FuncCall)
+            or self._imported_callable(decor.target) != "jaclang.byllm.lib.tool_effect" {
+            return True;
+        }
+    }
+    return False;
+}
+
 impl ToolUsagePass._infer_location(target: Ability, seen: set[int]) -> ToolLocation {
     if id(target) in seen {
         return ToolLocation.UNKNOWN;
@@ -262,8 +272,8 @@ impl ToolUsagePass._infer_location(target: Ability, seen: set[int]) -> ToolLocat
     }
     owner = target.find_parent_of_type(Module);
     if owner is None or owner.is_raised_from_py or owner.stub_only
-        or target.decorators
-        or (isinstance(container, ImplDef) and container.decorators)
+        or self._has_opaque_decorator(target)
+        or (isinstance(container, ImplDef) and self._has_opaque_decorator(container))
         or body is None or isinstance(body, UniNode) {
         return ToolLocation.UNKNOWN;
     }
