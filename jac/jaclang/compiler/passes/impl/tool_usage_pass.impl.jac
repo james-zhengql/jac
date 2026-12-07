@@ -74,6 +74,72 @@ impl ToolUsagePass.record_tool(caller: Ability, tool: Expr) -> None {
             }
         }
     }
+    if target is not None {
+        for decor in target.decorators or [] {
+            if not isinstance(decor, FuncCall)
+                or self._imported_callable(decor.target) != "jaclang.byllm.lib.tool_effect" {
+                continue;
+            }
+            args = decor.params or [];
+            if not args or not isinstance(args[0], (String, MultiString))
+                or not self._is_simple_expr(args[0]) {
+                break;
+            }
+            kind = args[0].lit_value;
+            effect_reads: list[str] = [];
+            effect_writes: list[str] = [];
+            seen_fields: set[str] = set();
+            valid = True;
+            for arg in args[1:] {
+                if not isinstance(arg, KWPair) or not isinstance(arg.key, Name)
+                    or not isinstance(arg.value, (ListVal, TupleVal)) {
+                    valid = False;
+                    break;
+                }
+                field = arg.key.value;
+                if field not in ("reads", "writes") or field in seen_fields {
+                    valid = False;
+                    break;
+                }
+                seen_fields.add(field);
+                resources: list[str] = [];
+                for item in arg.value.values {
+                    if not isinstance(item, (String, MultiString))
+                        or not self._is_simple_expr(item) {
+                        valid = False;
+                        break;
+                    }
+                    value = item.lit_value;
+                    if not isinstance(value, str) or not value {
+                        valid = False;
+                        break;
+                    }
+                    resources.append(value);
+                }
+                if not valid {
+                    break;
+                }
+                if field == "reads" {
+                    effect_reads = resources;
+                } else {
+                    effect_writes = resources;
+                }
+            }
+            if valid {
+                if kind == "pure" and not effect_reads and not effect_writes {
+                    usage.effect = "pure";
+                } elif kind == "read_only" and effect_reads and not effect_writes {
+                    usage.effect = "read_only";
+                    usage.reads = effect_reads;
+                } elif kind == "write" and effect_writes {
+                    usage.effect = "write";
+                    usage.reads = effect_reads;
+                    usage.writes = effect_writes;
+                }
+            }
+            break;
+        }
+    }
     self.module.tool_usages.append(usage);
 }
 

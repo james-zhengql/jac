@@ -4664,8 +4664,11 @@ graph import compiler {
     driver.pipeline_types ++> [
         passes.tool_usage_pass { AnalysisFact, PassContract },
         tests.test_tool_usage { AnalysisFact, CompilationProduct },
+        tests.test_tool_effect { AnalysisFact, CompilationProduct },
     ]
     driver.pipeline ++> tests.test_tool_usage { require }
+    driver.pipeline ++> tests.test_tool_effect { require }
+    driver.program ++> tests.test_tool_effect { JacProgram }
     driver.program ++> tests.test_tool_usage { JacProgram }
     frontend.constant ++> passes.tool_usage_pass { Tokens as Tok }
     types.types ++> passes.tool_usage_pass { ClassType }

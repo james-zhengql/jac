@@ -498,6 +498,7 @@ enum ToolLocationSource {
     UNKNOWN = "unknown"
 }
 
+
 obj ToolUsage {
     has caller: Ability,
         expression: Expr,
@@ -505,7 +506,10 @@ obj ToolUsage {
         target: Ability | None = None,
         description: str | None = None,
         location: ToolLocation = ToolLocation.UNKNOWN,
-        location_source: ToolLocationSource = ToolLocationSource.UNKNOWN;
+        location_source: ToolLocationSource = ToolLocationSource.UNKNOWN,
+        effect: str = "unknown",
+        reads: list[str] = [],
+        writes: list[str] = [];
 }
 
 node Module(AstDocNode, UniScopeNode) {
