@@ -113,6 +113,8 @@ graph import {
     byllm.llm ++> runtime.runtime.JacLLM.by_operator { BaseLLM }
     byllm.llm --> runtime.runtime.JacLLM.default_llm
         | studio.native_agent.NativeAgentSession.resolve_llm { Model }
+    byllm.mtir ++> compiler.tests.test_tool_effect { MTIR }
+    byllm.types ++> compiler.tests.test_tool_effect { Tool }
     byllm.mtir ++> [
         runtime.runtime.JacLLM.by._decorator._wrapped_caller { MTIR },
         runtime.runtime.JacLLM.get_mtir { MTIR },
@@ -2661,7 +2663,7 @@ graph import {
         compiler.types.fixed_width.adopt_literal { float_max },
     ]
     runtime.semantic ++> [
-        byllm.mtir { FunctionInfo, Info, MethodInfo },
+        byllm.mtir { FunctionInfo, Info, MethodInfo, ToolUsageInfo },
         byllm.schema {
             ClassInfo,
             EnumInfo,
@@ -2673,7 +2675,9 @@ graph import {
             VarInfo
         },
         byllm.systemone { ClassInfo, EnumInfo, FunctionInfo, TypeForm, VarInfo },
-        byllm.types { ClassInfo, EnumInfo, FunctionInfo, Info, ParamInfo, TypeForm },
+        byllm.types { ClassInfo, EnumInfo, FunctionInfo, Info, ParamInfo, ToolUsageInfo, TypeForm },
+        compiler.passes.tool_usage_pass { FunctionInfo, ToolUsageInfo },
+        compiler.tests.test_tool_effect { FunctionInfo, info_graph_from_json, info_graph_to_json },
         byllm.visit_routing { ClassInfo },
         compiler.driver.compiler { info_graph_from_json },
         compiler.driver.unit_products { Info, info_graph_to_json },
@@ -4659,12 +4663,12 @@ graph import compiler {
         Ability, AstSymbolNode, AtomTrailer, BinaryExpr, Expr, FuncCall, Import,
         ImplDef, KWPair, ListVal, Literal, Module, ModuleItem, MultiString, Name,
         ReturnStmt, String, Token, ToolLocation, ToolLocationSource, ToolUsage,
-        TupleVal, UniNode, import_chain_of
+        TupleVal, UnaryExpr, UniNode, import_chain_of
     }
     driver.pipeline_types ++> [
         passes.tool_usage_pass { AnalysisFact, PassContract },
         tests.test_tool_usage { AnalysisFact, CompilationProduct },
-        tests.test_tool_effect { AnalysisFact, CompilationProduct },
+        tests.test_tool_effect { AnalysisFact, CompilationProduct, ProductRequest },
     ]
     driver.pipeline ++> tests.test_tool_usage { require }
     driver.pipeline ++> tests.test_tool_effect { require }
@@ -6648,7 +6652,7 @@ graph import compiler {
             | driver.native_iface.resolve_native_unit_ref
             | driver.program.JacProgram._get_compiler
             | passes.boundary_analysis_pass.BoundaryAnalysisPass.enter_atom_trailer
-            | passes.mtir_gen_pass.MTIRGenPass._get_scope_str
+            | passes.mtir_gen_pass.mtir_scope_key
             | passes.ownership_check_pass.OwnershipCheckPass._nogc_module_enforced
             | passes.static_analysis_pass.StaticAnalysisPass._check_client_imports
             | pkg_paths.binds_bare_arch_names
@@ -11161,6 +11165,7 @@ graph import compiler.frontend.parser {
 
 graph import compiler.passes {
     context ++> tool_usage_pass { TreePass }
+    mtir_gen_pass ++> tool_usage_pass { mtir_scope_key }
     capability_check_pass ++> placement_pass.build_native_legality {
         native_capability_demotion_owner,
         native_capability_violations

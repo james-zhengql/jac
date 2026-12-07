@@ -24,7 +24,9 @@ def ask() -> str by model(tools=[add, get_inventory, set_inventory, unknown_tool
 """,
             path
         );
-        assert require(program, module, CompilationProduct.IR);
+        assert require(
+            program, module, CompilationProduct.IR, request=ProductRequest(gen_mtir=True)
+        );
         assert require(program, module, CompilationProduct.ANALYSIS);
         usages = module.tool_usages;
         assert len(usages) == 4;
@@ -38,6 +40,32 @@ def ask() -> str by model(tools=[add, get_inventory, set_inventory, unknown_tool
             ("write", ["inventory:{item}"], ["inventory:{item}"]),
             ("unknown", [], [])
         ];
+
+        entries = info_graph_from_json(info_graph_to_json(program.mtir_map));
+        caller_info = next(info for info in entries.values() if info.name == "ask");
+        assert isinstance(caller_info, FunctionInfo);
+        def ask() -> str { return ""; }
+        def add(a: int, b: int) -> int { return a + b; }
+        def get_inventory(item: str) -> int { return 1; }
+        def set_inventory(item: str, value: int) -> int { return value; }
+        def replaced() -> str { return "replacement"; }
+        runtime = MTIR(
+            ask, {}, {"tools": [add, get_inventory, set_inventory, replaced]}, caller_info
+        ).runtime;
+        read_tool = runtime.get_tool("get_inventory");
+        assert isinstance(read_tool, Tool);
+        read_usage = read_tool.usage;
+        assert read_usage is not None;
+        assert read_usage.effect == "read_only";
+        assert read_usage.location == "external_api";
+        assert read_usage.location_source == "inferred";
+        assert read_usage.reads == ["inventory:{item}"];
+        write_tool = runtime.get_tool("set_inventory");
+        assert isinstance(write_tool, Tool);
+        write_usage = write_tool.usage;
+        assert write_usage is not None and write_usage.writes == ["inventory:{item}"];
+        replacement = runtime.get_tool("replaced");
+        assert isinstance(replacement, Tool) and replacement.usage is None;
     }
 }
 

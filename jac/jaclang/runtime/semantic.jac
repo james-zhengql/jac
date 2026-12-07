@@ -28,11 +28,20 @@ obj ClassInfo(Info) {
     def postinit -> object;
 }
 
+obj ToolUsageInfo(Info) {
+    has location: str = "unknown",
+        location_source: str = "unknown",
+        effect: str = "unknown",
+        reads: list[str] = [],
+        writes: list[str] = [];
+}
+
 obj FunctionInfo(Info) {
     has params: (list[ParamInfo] | None) = None,
         return_type: (ClassInfo | EnumInfo | TypeForm | str | None) = None,
         tools: (list[FunctionInfo] | None) = None,
-        by_call: bool = False;
+        by_call: bool = False,
+        tool_usage: list[ToolUsageInfo | None] = [];
 
     def postinit -> object;
 }

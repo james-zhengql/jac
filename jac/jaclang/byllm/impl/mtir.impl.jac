@@ -39,16 +39,25 @@ impl MTRuntime.factory(mtir: MTIR) -> MTRuntime {
         else [];
     tools: list[Tool | McpTool] = [];
     local_idx = 0;
-    for func in raw_tools {
+    usage_slots = getattr(fn_info, "tool_usage", []) if fn_info else [];
+    for (idx, func) in enumerate(raw_tools) {
         if isinstance(func, (Tool, McpTool)) {
             tools.append(func);
             continue;
         }
-        if ir_tools is not None and local_idx < len(ir_tools) {
-            tools.append(Tool(func, info=ir_tools[local_idx]));
-        } else {
-            tools.append(Tool(func));
+        tool = Tool(
+            func,
+            info=ir_tools[local_idx]
+                if ir_tools is not None and local_idx < len(ir_tools)
+                else None
+        );
+        if len(usage_slots) == len(raw_tools) {
+            usage = usage_slots[idx];
+            if isinstance(usage, ToolUsageInfo) and usage.name == tool.get_name() {
+                tool.usage = usage;
+            }
         }
+        tools.append(tool);
         local_idx += 1;
     }
 

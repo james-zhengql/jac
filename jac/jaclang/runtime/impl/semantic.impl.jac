@@ -101,9 +101,19 @@ impl InfoGraphWriter.fill(record: dict[str, any], item: (Info | TypeForm)) {
         record["returns"] = self.ref(item.return_type);
         record["tools"] = self.refs(item.tools or []);
         record["by_call"] = item.by_call;
+        if item.tool_usage {
+            record["tool_usage"] = self.refs(item.tool_usage);
+        }
         if isinstance(item, MethodInfo) {
             record["parent"] = self.ref(item.parent_class);
         }
+    } elif isinstance(item, ToolUsageInfo) {
+        record["k"] = "tool_usage";
+        record["location"] = item.location;
+        record["location_source"] = item.location_source;
+        record["effect"] = item.effect;
+        record["reads"] = item.reads;
+        record["writes"] = item.writes;
     } elif isinstance(item, VarInfo) {
         record["k"] = "param"
             if isinstance(item, ParamInfo)
@@ -135,6 +145,17 @@ impl InfoGraphReader.shell(record: dict[str, any]) -> (Info | TypeForm) {
     }
     if kind == "func" {
         return FunctionInfo(name=name, semstr=semstr);
+    }
+    if kind == "tool_usage" {
+        return ToolUsageInfo(
+            name=name,
+            semstr=semstr,
+            location=str(record.get("location", "unknown")),
+            location_source=str(record.get("location_source", "unknown")),
+            effect=str(record.get("effect", "unknown")),
+            reads=[value for value in record.get("reads", []) if isinstance(value, str)],
+            writes=[value for value in record.get("writes", []) if isinstance(value, str)]
+        );
     }
     if kind == "param" {
         return ParamInfo(name=name, semstr=semstr);
@@ -252,6 +273,10 @@ impl InfoGraphReader.build -> list[(Info | TypeForm)] {
             item.params = self.params(record.get("params"));
             item.return_type = self.type_ref(record.get("returns"));
             item.tools = self.functions(record.get("tools"));
+            item.tool_usage = [
+                found if isinstance(found, ToolUsageInfo) else None
+                for found in self.find_all(record.get("tool_usage"))
+            ];
             item.by_call = bool(record.get("by_call", False));
             if isinstance(item, MethodInfo) {
                 parent = self.find(record.get("parent"));

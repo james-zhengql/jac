@@ -30,12 +30,48 @@ impl ToolUsagePass.exit_ability with Ability exit {
     }
     tools = self._tool_list_argument(body);
     if isinstance(tools, (ListVal, TupleVal)) {
+        start = len(self.module.tool_usages);
         for tool in tools.values {
             self.record_tool(here, tool);
+        }
+        if isinstance(tools, ListVal) {
+            self._publish_usage(here, tools, start);
         }
     } elif tools is not None {
         self.module.tool_usages.append(
             ToolUsage(caller=here, expression=tools, dynamic_list=True)
+        );
+    }
+}
+
+impl ToolUsagePass._publish_usage(caller: Ability, tools: ListVal, start: int) -> None {
+    program = self.ctx.program;
+    if program is None {
+        return;
+    }
+    info = program.mtir_map.get(mtir_scope_key(caller));
+    if not isinstance(info, FunctionInfo) {
+        return;
+    }
+    info.tool_usage = [];
+    # A starred expression can change the runtime positions of later entries.
+    for tool in tools.values {
+        if isinstance(tool, UnaryExpr) and tool.op.name == Tok.STAR_MUL {
+            return;
+        }
+    }
+    for usage in self.module.tool_usages[start:] {
+        target = usage.target;
+        info.tool_usage.append(
+            ToolUsageInfo(
+                name=target.py_resolve_name(),
+                semstr=usage.description,
+                location=usage.location.value,
+                location_source=usage.location_source.value,
+                effect=usage.effect,
+                reads=list(usage.reads),
+                writes=list(usage.writes)
+            ) if target is not None else None
         );
     }
 }
