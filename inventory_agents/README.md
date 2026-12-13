@@ -25,7 +25,6 @@ The smoke test and benchmark run offline with the base Jac build. The replay sup
 
 ```sh
 "$JAC_BIN" install
-cp -n .env.example .env
 # Set OPENAI_API_KEY in .env before running the examples.
 (set -a; . ./.env; "$JAC_BIN" run ask.jac)
 (set -a; . ./.env; "$JAC_BIN" run ask_multi.jac)
