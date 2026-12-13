@@ -180,10 +180,10 @@
             }
           },
           "median_latency_ns_per_trace": {
-            "workflow_ns": 103294.5,
-            "tool_dispatch_total_ns": 99186.5,
-            "backend_total_ns": 17127.5,
-            "tool_dispatch_minus_backend_ns": 81766.5
+            "workflow_ns": 102685.5,
+            "tool_dispatch_total_ns": 98718.5,
+            "backend_total_ns": 17445.5,
+            "tool_dispatch_minus_backend_ns": 80984.0
           }
         },
         "clear_on_write": {
@@ -375,10 +375,10 @@
             }
           },
           "median_latency_ns_per_trace": {
-            "workflow_ns": 112250.5,
-            "tool_dispatch_total_ns": 107592.0,
-            "backend_total_ns": 18745.5,
-            "tool_dispatch_minus_backend_ns": 88823.5
+            "workflow_ns": 111024.5,
+            "tool_dispatch_total_ns": 106564.5,
+            "backend_total_ns": 18549.0,
+            "tool_dispatch_minus_backend_ns": 87630.0
           }
         },
         "clear_on_write": {
