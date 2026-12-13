@@ -1,0 +1,7 @@
+[project]
+name = "inventory-agents"
+version = "0.1.0"
+entry-point = "ask"
+
+[byllm.model]
+default_model = "openai/gpt-4o-mini"

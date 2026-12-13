@@ -1,0 +1,393 @@
+{
+  "evaluation": "uncached_tool_replay",
+  "replays_per_scenario": 30,
+  "seed_stock": {
+    "north": {
+      "A100": 12,
+      "B200": 0
+    },
+    "south": {
+      "A100": 3,
+      "B200": 9
+    }
+  },
+  "scenarios": {
+    "single_agent": {
+      "trace": [
+        {
+          "case": "initial_stock",
+          "actor": "inventory",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "12"
+        },
+        {
+          "case": "identical_stock_read",
+          "actor": "inventory",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "12"
+        },
+        {
+          "case": "initial_description",
+          "actor": "inventory",
+          "tool": "description_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "What is the description of A100 in the north warehouse?",
+          "expected": "USB-C charging cable"
+        },
+        {
+          "case": "identical_description_read",
+          "actor": "inventory",
+          "tool": "description_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "What is the description of A100 in the north warehouse?",
+          "expected": "USB-C charging cable"
+        },
+        {
+          "case": "unrelated_write",
+          "actor": "inventory",
+          "tool": "restock_stock",
+          "arguments": {
+            "sku": "B200",
+            "warehouse": "north",
+            "quantity": 4
+          },
+          "prompt": "Restock 4 units of B200 in the north warehouse.",
+          "expected": "4"
+        },
+        {
+          "case": "read_after_unrelated_write",
+          "actor": "inventory",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "12"
+        },
+        {
+          "case": "related_write",
+          "actor": "inventory",
+          "tool": "sell_stock",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north",
+            "quantity": 2
+          },
+          "prompt": "Record a sale of 2 units of A100 from the north warehouse.",
+          "expected": "10"
+        },
+        {
+          "case": "read_after_related_write",
+          "actor": "inventory",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "10"
+        },
+        {
+          "case": "different_warehouse",
+          "actor": "inventory",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "south"
+          },
+          "prompt": "How many A100 units are in the south warehouse?",
+          "expected": "3"
+        },
+        {
+          "case": "repeat_different_warehouse",
+          "actor": "inventory",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "south"
+          },
+          "prompt": "How many A100 units are in the south warehouse?",
+          "expected": "3"
+        }
+      ],
+      "expected_final_inventory": {
+        "north": {
+          "A100": 10,
+          "B200": 4
+        },
+        "south": {
+          "A100": 3,
+          "B200": 9
+        }
+      },
+      "strategies": {
+        "no_cache": {
+          "status": "measured",
+          "backend_tool_executions": 10,
+          "backend_calls_by_step": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "read_steps": 8,
+          "read_result_mismatches": 0,
+          "answers_match_fixture": true,
+          "final_inventory_matches_fixture": true,
+          "answers": [
+            "12",
+            "12",
+            "USB-C charging cable",
+            "USB-C charging cable",
+            "4",
+            "12",
+            "10",
+            "10",
+            "3",
+            "3"
+          ],
+          "final_inventory": {
+            "north": {
+              "A100": 10,
+              "B200": 4
+            },
+            "south": {
+              "A100": 3,
+              "B200": 9
+            }
+          },
+          "median_latency_ns_per_trace": {
+            "workflow_ns": 102685.5,
+            "tool_dispatch_total_ns": 98718.5,
+            "backend_total_ns": 17445.5,
+            "tool_dispatch_minus_backend_ns": 80984.0
+          }
+        },
+        "clear_on_write": {
+          "status": "not_measured"
+        },
+        "dependency_aware": {
+          "status": "not_measured"
+        }
+      }
+    },
+    "multi_agent": {
+      "trace": [
+        {
+          "case": "initial_stock",
+          "actor": "inquiry",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "12"
+        },
+        {
+          "case": "identical_stock_read",
+          "actor": "inquiry",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "12"
+        },
+        {
+          "case": "same_read_other_agent",
+          "actor": "order",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "12"
+        },
+        {
+          "case": "unrelated_write",
+          "actor": "order",
+          "tool": "restock_stock",
+          "arguments": {
+            "sku": "B200",
+            "warehouse": "north",
+            "quantity": 2
+          },
+          "prompt": "Restock 2 units of B200 in the north warehouse.",
+          "expected": "2"
+        },
+        {
+          "case": "read_after_unrelated_write",
+          "actor": "inquiry",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "12"
+        },
+        {
+          "case": "related_write",
+          "actor": "order",
+          "tool": "sell_stock",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north",
+            "quantity": 5
+          },
+          "prompt": "Record a sale of 5 units of A100 from the north warehouse.",
+          "expected": "7"
+        },
+        {
+          "case": "read_after_other_agent_write",
+          "actor": "inquiry",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "north"
+          },
+          "prompt": "How many A100 units are in the north warehouse?",
+          "expected": "7"
+        },
+        {
+          "case": "different_warehouse",
+          "actor": "inquiry",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "south"
+          },
+          "prompt": "How many A100 units are in the south warehouse?",
+          "expected": "3"
+        },
+        {
+          "case": "same_south_read_other_agent",
+          "actor": "order",
+          "tool": "stock_lookup",
+          "arguments": {
+            "sku": "A100",
+            "warehouse": "south"
+          },
+          "prompt": "How many A100 units are in the south warehouse?",
+          "expected": "3"
+        },
+        {
+          "case": "initial_description",
+          "actor": "inquiry",
+          "tool": "description_lookup",
+          "arguments": {
+            "sku": "B200",
+            "warehouse": "south"
+          },
+          "prompt": "What is the description of B200 in the south warehouse?",
+          "expected": "Wireless keyboard"
+        },
+        {
+          "case": "same_description_other_agent",
+          "actor": "order",
+          "tool": "description_lookup",
+          "arguments": {
+            "sku": "B200",
+            "warehouse": "south"
+          },
+          "prompt": "What is the description of B200 in the south warehouse?",
+          "expected": "Wireless keyboard"
+        }
+      ],
+      "expected_final_inventory": {
+        "north": {
+          "A100": 7,
+          "B200": 2
+        },
+        "south": {
+          "A100": 3,
+          "B200": 9
+        }
+      },
+      "strategies": {
+        "no_cache": {
+          "status": "measured",
+          "backend_tool_executions": 11,
+          "backend_calls_by_step": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "read_steps": 9,
+          "read_result_mismatches": 0,
+          "answers_match_fixture": true,
+          "final_inventory_matches_fixture": true,
+          "answers": [
+            "12",
+            "12",
+            "12",
+            "2",
+            "12",
+            "7",
+            "7",
+            "3",
+            "3",
+            "Wireless keyboard",
+            "Wireless keyboard"
+          ],
+          "final_inventory": {
+            "north": {
+              "A100": 7,
+              "B200": 2
+            },
+            "south": {
+              "A100": 3,
+              "B200": 9
+            }
+          },
+          "median_latency_ns_per_trace": {
+            "workflow_ns": 111024.5,
+            "tool_dispatch_total_ns": 106564.5,
+            "backend_total_ns": 18549.0,
+            "tool_dispatch_minus_backend_ns": 87630.0
+          }
+        },
+        "clear_on_write": {
+          "status": "not_measured"
+        },
+        "dependency_aware": {
+          "status": "not_measured"
+        }
+      }
+    }
+  }
+}
