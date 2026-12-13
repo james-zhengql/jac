@@ -1,21 +1,26 @@
 import from backend { read_stock, read_description, record_sale, restock }
+import from jaclang.byllm.lib { tool_effect }
 
 """Look up available stock for a SKU in the north or south warehouse."""
+@tool_effect("read_only", reads=["stock:{warehouse}:{sku}"])
 def stock_lookup(sku: str, warehouse: str) -> str {
     return read_stock(sku, warehouse);
 }
 
 """Look up a product description by SKU in the north or south warehouse."""
+@tool_effect("read_only", reads=["catalog:{sku}"])
 def description_lookup(sku: str, warehouse: str) -> str {
     return read_description(sku, warehouse);
 }
 
 """Record an explicitly requested sale of a positive quantity. Return the remaining stock or an error."""
+@tool_effect("write", reads=["stock:{warehouse}:{sku}"], writes=["stock:{warehouse}:{sku}"])
 def sell_stock(sku: str, warehouse: str, quantity: int) -> str {
     return record_sale(sku, warehouse, quantity);
 }
 
 """Record an explicitly requested restock of a positive quantity. Return the new stock or an error."""
+@tool_effect("write", reads=["stock:{warehouse}:{sku}"], writes=["stock:{warehouse}:{sku}"])
 def restock_stock(sku: str, warehouse: str, quantity: int) -> str {
     return restock(sku, warehouse, quantity);
 }
