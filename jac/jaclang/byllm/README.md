@@ -36,6 +36,44 @@ with entry {
 
 `llm` is a **built-in** name -- no imports needed. By default it uses the model configured in your `jac.toml` (defaults to `gpt-4o-mini`). This simple piece of code replaces traditional prompt engineering without introducing additional complexity.
 
+## Compiler-assisted tool caching
+
+Caching is opt-in. Reuse a `ToolCache` across calls on the same environment and set a trusted read-access partition around the agent. The [inventory example](../../../inventory_agents/README.md) includes the agent declarations, benchmark and live entry points.
+
+```jac
+import from jaclang.byllm.lib { ToolCache, tool_effect, tool_location }
+
+@tool_location("local")
+@tool_effect("pure")
+def double(n: int) -> int {
+    return 2 * n;
+}
+
+def answer(question: str) -> str by llm(tools=[double]);
+
+with entry {
+    cache = ToolCache();
+    with cache.scope("public-arithmetic") {
+        print(answer("Use double to calculate twice 21."));
+    }
+    print(cache.metrics());
+}
+```
+
+The compiler supplies `Tool.usage` for tools in literal lists. The runtime checks each call before invoking the tool. A hit reuses the result and builds a fresh reply with the current tool-call ID. Direct calls to ordinary functions outside byLLM bypass this hook.
+
+- Use `@tool_effect("pure")` only for deterministic tools that depend exclusively on arguments. Declare every dependency of a deterministic lookup using `@tool_effect("read_only", reads=["stock:{warehouse}:{sku}"])`. Simple placeholders bind to argument names, including defaults. `normalize=` can canonicalize resource identifiers to match backend rules.
+- Declare mutations with `@tool_effect("write", writes=["stock:{warehouse}:{sku}"])`. Writes always execute under normal operation. A write invalidates all matching entries across partitions, including after partial failures. Missing effects or unresolved writes invalidate everything. `strategy="clear_on_write"` clears all resources on every write.
+- A cache key includes the actual callable, typed arguments, resolved dependencies and partition. Keep separate partitions for different data access. Derive them from the authenticated request including permission changes. The model must never select its own partition. Authorization stays with the application.
+- The default limits are 512 entries and 1 MiB per serialized result. Only supported built-in values are stored. Cache hits return independent values. Errors and unvalidated reads are skipped. `metrics()` reports entries and event counts such as hits, misses, stores, stale results, bypasses and evictions. Unobserved counters are omitted.
+- Track **every** mutation of shared state. Run all agents in a scope on the same cache or coordinate them as described below. A direct backend update can use `with cache.writing(("stock:north:A100",)) { ... }`. Commit changes before leaving the block. An overlapping read can observe an earlier value, but an outdated result cannot refill the cache. Detached background writes need their own tracking.
+
+### Changes outside a single cache
+
+For agents in different processes on one machine, construct each cache with `tracker=SQLiteToolVersions("/absolute/path/versions.db")` from `jaclang.byllm.lib`. Use one dedicated local database and the same resource names. Only versions and active writer markers are shared. A tracker outage bypasses reads and blocks mutations that cannot be registered. An abandoned writer leaves reuse disabled. After confirming the writer has stopped, its token in `tool_writers` can be retired with `tracker.finish_write(token)`.
+
+Other local symbolic resources use cooperative counters by default. Reads with unknown location bypass caching. External APIs and dependencies prefixed with `api:`, `db:`, `sqlite:` or `file:` require a `version_of(resource)` callback. It must supply a reliable revision for each resource, such as an ETag or a committed row revision. Missing tokens or errors bypass caching. For authorized absolute file paths use `ToolCache(version_of=file_version)` from the same module. It checks file metadata and a content hash. Restrict paths to allowed files before validation. There is no automatic interception of arbitrary SQL, graph writes or network traffic.
+
 ## Power of Types with LLMs
 
 Consider a program that detects the personality type of a historical figure from their name. This can be built in a way that LLM picks from an enum and the output strictly adheres to this type.

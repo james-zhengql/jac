@@ -47,11 +47,21 @@ impl _call_sync(tc: any, timeout: any) -> any {
 
 impl _call_async(tc: any, timeout: any) -> any {
     async def _run -> any {
-        coro = tc.tool.func(**tc.args);
-        if timeout is not None {
-            return await asyncio.wait_for(coro, timeout=timeout);
+        with cached_call(tc.tool, (), tc.args) as call {
+            if call is not None and call.hit {
+                return call.value;
+            }
+            coro = tc.tool.func(**tc.args);
+            if timeout is not None {
+                value = await asyncio.wait_for(coro, timeout=timeout);
+            } else {
+                value = await coro;
+            }
+            if call is not None {
+                call.value = value;
+            }
+            return value;
         }
-        return await coro;
     }
     result_val = asyncio.run(_run());
     return ToolCallResultMsg(
@@ -63,9 +73,9 @@ impl _call_async(tc: any, timeout: any) -> any {
 
 impl _run_one(tc: any) -> tuple[any, ...] {
     t0 = time.time();
-    timeout = tc.tool.timeout_sec;
+    timeout = tc.tool?.timeout_sec;
     try {
-        if _is_async(tc.tool.func) {
+        if tc.tool?.func and _is_async(tc.tool.func) {
             msg = _call_async(tc, timeout);
         } else {
             msg = _call_sync(tc, timeout);
@@ -99,7 +109,7 @@ impl _tool_names(tool_calls: list[any]) -> list[str] {
 
 impl _any_serialize(tool_calls: list[any]) -> bool {
     for tc in tool_calls {
-        if tc.tool.serialize {
+        if getattr(tc.tool, "serialize", True) {
             return True;
         }
     }

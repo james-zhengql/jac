@@ -113,16 +113,16 @@ graph import {
     byllm.llm ++> runtime.runtime.JacLLM.by_operator { BaseLLM }
     byllm.llm --> runtime.runtime.JacLLM.default_llm
         | studio.native_agent.NativeAgentSession.resolve_llm { Model }
-    byllm.mtir ++> compiler.tests.test_tool_effect { MTIR }
-    byllm.types ++> compiler.tests.test_tool_effect { Tool }
     byllm.mtir ++> [
-        runtime.runtime.JacLLM.by._decorator._wrapped_caller { MTIR },
+        compiler.tests.test_tool_effect
+            | runtime.runtime.JacLLM.by._decorator._wrapped_caller { MTIR },
         runtime.runtime.JacLLM.get_mtir { MTIR },
     ]
     type byllm.mtir ++> runtime.runtime { MTRuntime }
     byllm.telemetry --> scale.admin.llm_telemetry.JacAPIServerLLMTelemetry.register_llm_telemetry_endpoints {
         register_agent_callback
     }
+    byllm.types ++> compiler.tests.test_tool_effect { Tool }
     byllm.visit_routing --> runtime.runtime.JacLLM.by_operator { route_visit }
     cache.home ++> cli.commands.cache { cache_home }
     cache.locking ++> scale.admin.console_build.AdminConsole._run { FileLock }
@@ -2675,9 +2675,15 @@ graph import {
             VarInfo
         },
         byllm.systemone { ClassInfo, EnumInfo, FunctionInfo, TypeForm, VarInfo },
-        byllm.types { ClassInfo, EnumInfo, FunctionInfo, Info, ParamInfo, ToolUsageInfo, TypeForm },
-        compiler.passes.tool_usage_pass { FunctionInfo, ToolUsageInfo },
-        compiler.tests.test_tool_effect { FunctionInfo, info_graph_from_json, info_graph_to_json },
+        byllm.types {
+            ClassInfo,
+            EnumInfo,
+            FunctionInfo,
+            Info,
+            ParamInfo,
+            ToolUsageInfo,
+            TypeForm
+        },
         byllm.visit_routing { ClassInfo },
         compiler.driver.compiler { info_graph_from_json },
         compiler.driver.unit_products { Info, info_graph_to_json },
@@ -2693,6 +2699,12 @@ graph import {
             mk_form,
             mk_list,
             type_to_str
+        },
+        compiler.passes.tool_usage_pass { FunctionInfo, ToolUsageInfo },
+        compiler.tests.test_tool_effect {
+            FunctionInfo,
+            info_graph_from_json,
+            info_graph_to_json
         },
     ]
     type runtime.semantic ++> compiler.driver.program | compiler.driver.progstate {
@@ -3763,12 +3775,17 @@ graph import byllm {
             _notify_llm_call
         },
     ]
+    tool_cache ++> [
+        lib { ToolCache },
+        parallel | types { cached_call },
+    ]
     tool_protocol ++> llm {
         coerce_message_dict,
         inject_tool_hint,
         recover_tool_calls,
         response_field
     }
+    tool_versions ++> lib { SQLiteToolVersions, file_version }
     types ++> [
         lib {
             Document,
@@ -4659,27 +4676,6 @@ graph import client.targets.react_native {
 }
 
 graph import compiler {
-    frontend.unitree ++> passes.tool_usage_pass {
-        Ability, AstSymbolNode, AtomTrailer, BinaryExpr, Expr, FuncCall, Import,
-        ImplDef, KWPair, ListVal, Literal, Module, ModuleItem, MultiString, Name,
-        ReturnStmt, String, Token, ToolLocation, ToolLocationSource, ToolUsage,
-        TupleVal, UnaryExpr, UniNode, import_chain_of
-    }
-    driver.pipeline_types ++> [
-        passes.tool_usage_pass { AnalysisFact, PassContract },
-        tests.test_tool_usage { AnalysisFact, CompilationProduct },
-        tests.test_tool_effect { AnalysisFact, CompilationProduct, ProductRequest },
-    ]
-    driver.pipeline ++> tests.test_tool_usage { require }
-    driver.pipeline ++> tests.test_tool_effect { require }
-    driver.program ++> tests.test_tool_effect { JacProgram }
-    driver.program ++> tests.test_tool_usage { JacProgram }
-    frontend.constant ++> passes.tool_usage_pass { Tokens as Tok }
-    types.types ++> passes.tool_usage_pass { ClassType }
-    symbol_utils ++> passes.tool_usage_pass {
-        imported_module_name, resolve_expr_symbol, resolved_callee
-    }
-    passes.tool_usage_pass --> driver.pipeline.analysis_passes { ToolUsagePass }
     backends.es ++> tools.lang_tools { es_node_to_dict }
     backends.es --> tests.xbackend_equiv { EsastGenPass }
     backends.es.backends.registry ++> driver.build_services.CompilerBuildServices.client_runtime_basename {
@@ -5265,6 +5261,7 @@ graph import compiler {
             product_ready,
             require
         },
+        tests.test_tool_effect | tests.test_tool_usage { require },
     ]
     driver.pipeline --> [
         placement.placement_solver.invalidate_importers_es { invalidate },
@@ -5314,6 +5311,7 @@ graph import compiler {
             | passes.region_infer_pass
             | passes.static_analysis_pass
             | passes.sym_tab_build_pass
+            | passes.tool_usage_pass
             | passes.type_checker_pass
             | passes.variant_agreement_pass
             | placement.placement_solver { AnalysisFact, PassContract },
@@ -5327,6 +5325,8 @@ graph import compiler {
             ProductTask,
             TaskState
         },
+        tests.test_tool_effect { AnalysisFact, CompilationProduct, ProductRequest },
+        tests.test_tool_usage { AnalysisFact, CompilationProduct },
     ]
     driver.pipeline_types --> [
         placement.placement_solver.invalidate_importers_es
@@ -5352,6 +5352,8 @@ graph import compiler {
             | tests.test_subscript_assignment
             | tests.test_tarfile_equivalence
             | tests.test_test_block_analysis
+            | tests.test_tool_effect
+            | tests.test_tool_usage
             | tests.test_unknown_cascade
             | tests.test_untyped_third_party
             | tests.test_zstd_equivalence
@@ -5976,6 +5978,7 @@ graph import compiler {
             | passes.graph_lowering_pass
             | passes.mtir_gen_pass
             | passes.ownership_check_pass.OwnershipCheckPass._emit_flow_for_diagnostics
+            | passes.tool_usage_pass
             | passes.type_checker_pass.TypeCheckPass.exit_impl_def
             | tools.cfg_dot.CoalesceBBPass._node_label
             | tools.comment_attach_pass
@@ -7880,6 +7883,33 @@ graph import compiler {
             is_walrus,
             typed_rebind_names
         },
+        passes.tool_usage_pass {
+            Ability,
+            AstSymbolNode,
+            AtomTrailer,
+            BinaryExpr,
+            Expr,
+            FuncCall,
+            ImplDef,
+            Import,
+            KWPair,
+            ListVal,
+            Literal,
+            Module,
+            ModuleItem,
+            MultiString,
+            Name,
+            ReturnStmt,
+            String,
+            Token,
+            ToolLocation,
+            ToolLocationSource,
+            ToolUsage,
+            TupleVal,
+            UnaryExpr,
+            UniNode,
+            import_chain_of
+        },
         passes.type_checker_pass {
             Ability,
             ArchHas,
@@ -8811,6 +8841,7 @@ graph import compiler {
     passes.sym_tab_build_pass --> driver.program.JacProgram.load_dependency_module {
         SymTabBuildPass
     }
+    passes.tool_usage_pass --> driver.pipeline.analysis_passes { ToolUsagePass }
     passes.type_checker_pass ++> driver.pipeline.analysis_passes
         | tests.test_pipeline_products
         | tests.xbackend_equiv.compile_fixture_to_js { TypeCheckPass }
@@ -9014,6 +9045,11 @@ graph import compiler {
         passes.static_analysis_pass.StaticAnalysisPass._check_placement_warnings {
             report_placement_warnings,
             report_serverless_kind_errors
+        },
+        passes.tool_usage_pass {
+            imported_module_name,
+            resolve_expr_symbol,
+            resolved_callee
         },
         passes.type_checker_pass.TypeCheckPass._check_intrinsic_collision
             | types.type_evaluator.TypeEvaluator._intrinsic_function_type {
@@ -9367,9 +9403,8 @@ graph import compiler {
             | backends.native.na_ir_gen_pass.NaIRGenPass._agg_key_args
             | passes.capability_check_pass
             | passes.layout_pass.class_form_enum_scalar
-            | passes.ownership_check_pass.OwnershipCheckPass._raised_class_names {
-            ClassType
-        },
+            | passes.ownership_check_pass.OwnershipCheckPass._raised_class_names
+            | passes.tool_usage_pass { ClassType },
         backends.es.esast_gen_pass.EsastGenPass._build_spawn_runtime_call
             | backends.native.na_ir_gen_pass.NaIRGenPass._container_class_name
             | passes.layout_pass.class_type_native_name
@@ -11164,8 +11199,6 @@ graph import compiler.frontend.parser {
 }
 
 graph import compiler.passes {
-    context ++> tool_usage_pass { TreePass }
-    mtir_gen_pass ++> tool_usage_pass { mtir_scope_key }
     capability_check_pass ++> placement_pass.build_native_legality {
         native_capability_demotion_owner,
         native_capability_violations
@@ -11193,7 +11226,8 @@ graph import compiler.passes {
             | graph_lowering_pass
             | jsx_intrinsic_guard_pass
             | semantic_analysis_pass
-            | sym_tab_build_pass { TreePass },
+            | sym_tab_build_pass
+            | tool_usage_pass { TreePass },
         execution { Alert, CompileContext, CompilerPass, DiagnosticPolicy },
         placement_pass { Alert, CompilerPass },
         type_checker_pass { CompileContext, TreePass },
@@ -11220,6 +11254,7 @@ graph import compiler.passes {
         osp_analysis.OspAnalysis._isa_closure { referenced_native_name },
         osp_analysis.OspAnalysis.arch_key { archetype_native_name },
     ]
+    mtir_gen_pass ++> tool_usage_pass { mtir_scope_key }
     rc_facts_pass ++> [
         ownership_check_pass.OwnershipCheckPass._nogc_infer_state {
             Ownership,

@@ -1,6 +1,7 @@
-"""Replay fixed inventory requests through byLLM's tool dispatcher."""
+"""Replay each fixture through the same compiled byLLM tools under three policies."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from statistics import median
 from time import perf_counter_ns
@@ -9,6 +10,7 @@ from backend import inventory_snapshot, measure_backend, reset_inventory
 from scenarios import load_scenarios
 
 REPLAYS = 30
+STRATEGIES = ("no_cache", "clear_on_write", "dependency_aware")
 READ_TOOLS = {"stock_lookup", "description_lookup"}
 WRITE_TOOLS = {"sell_stock", "restock_stock"}
 ACTOR_TOOLS = {
@@ -16,31 +18,48 @@ ACTOR_TOOLS = {
     "inquiry": READ_TOOLS,
     "order": READ_TOOLS | WRITE_TOOLS,
 }
+# Independent expectations for the named fixture cases. A replay must actually
+# skip these backend calls, not merely return the expected text.
+REPEATS = {
+    "identical_stock_read",
+    "identical_description_read",
+    "repeat_different_warehouse",
+    "same_read_other_agent",
+    "same_south_read_other_agent",
+    "same_description_other_agent",
+}
 
 
-def _replay(steps, tools, tool_call, dispatch):
-    reset_inventory()
+def _calls(steps, runtimes, tool_call):
     calls = []
     for step in steps:
-        actor = step["actor"]
-        name = step["tool"]
+        actor, name = step["actor"], step["tool"]
         if name not in ACTOR_TOOLS[actor]:
             raise ValueError(f"{actor} cannot invoke {name}")
-        tool = tools[name]
-        # The fixed JSON fixture supplies typed arguments for these tool calls.
-        args = step["arguments"]
-        calls.append(tool_call(call_id=step["case"], tool=tool, args=args))
+        tool = runtimes[actor].get_tool(name)
+        effect = "read_only" if name in READ_TOOLS else "write"
+        if tool is None or tool.usage is None or tool.usage.effect != effect:
+            raise RuntimeError(f"Missing or incorrect compiler effect for {actor}.{name}")
+        calls.append(tool_call(call_id=step["case"], tool=tool, args=step["arguments"]))
+    return calls
 
+
+def _replay(calls, dispatch, cache_factory, strategy):
+    reset_inventory()
+    cache = None if strategy == "no_cache" else cache_factory(strategy)
+    scope = nullcontext() if cache is None else cache.scope("inventory-demo")
     answers = []
     backend_calls_by_step = []
     dispatch_ns = 0
-    with measure_backend() as backend_ns:
+    with scope, measure_backend() as backend_ns:
         started = perf_counter_ns()
         for call in calls:
             executions_before = len(backend_ns)
             start_call = perf_counter_ns()
             ((_, reply, _),) = dispatch([call])
             dispatch_ns += perf_counter_ns() - start_call
+            if reply.tool_call_id != call.call_id or reply.name != call.tool.get_name():
+                raise RuntimeError(f"Wrong tool reply envelope for {call.call_id}")
             answers.append(reply.content)
             backend_calls_by_step.append(len(backend_ns) - executions_before)
         workflow_ns = perf_counter_ns() - started
@@ -50,6 +69,7 @@ def _replay(steps, tools, tool_call, dispatch):
         "inventory": inventory_snapshot(),
         "backend_tool_executions": len(backend_ns),
         "backend_calls_by_step": backend_calls_by_step,
+        "cache": cache.metrics() if cache is not None else {},
         "workflow_ns": workflow_ns,
         "tool_dispatch_total_ns": dispatch_ns,
         "backend_total_ns": sum(backend_ns),
@@ -57,17 +77,33 @@ def _replay(steps, tools, tool_call, dispatch):
     }
 
 
-def _summarize(steps, expected_inventory, samples):
+def _summarize(steps, expected_inventory, samples, strategy):
     expected_answers = [step["expected"] for step in steps]
     first = samples[0]
     matches = all(sample["answers"] == expected_answers for sample in samples)
     inventory_matches = all(sample["inventory"] == expected_inventory for sample in samples)
-    expected_calls = [1] * len(steps)
-    all_calls_executed = all(sample["backend_calls_by_step"] == expected_calls for sample in samples)
+    expected_hits = set() if strategy == "no_cache" else REPEATS.copy()
+    if strategy == "dependency_aware":
+        expected_hits.add("read_after_unrelated_write")
+    expected_calls = [int(step["case"] not in expected_hits) for step in steps]
+    expected_hit_count = expected_calls.count(0)
+    calls_match = all(
+        sample["backend_calls_by_step"] == expected_calls
+        and sample["cache"].get("hits", 0) == expected_hit_count
+        for sample in samples
+    )
+    reads = sum(step["tool"] in READ_TOOLS for step in steps)
+    hits = first["cache"].get("hits", 0)
     metrics = {
+        "status": "measured",
         "backend_tool_executions": first["backend_tool_executions"],
         "backend_calls_by_step": first["backend_calls_by_step"],
-        "read_steps": sum(step["tool"] in READ_TOOLS for step in steps),
+        "backend_calls_match_expected": calls_match,
+        "read_steps": reads,
+        "cache_hits": hits,
+        "hit_rate_per_read": hits / reads if reads else 0,
+        "backend_calls_saved": len(steps) - first["backend_tool_executions"],
+        "cache_metrics": first["cache"],
         "read_result_mismatches": max(
             sum(
                 step["tool"] in READ_TOOLS and answer != step["expected"]
@@ -89,14 +125,13 @@ def _summarize(steps, expected_inventory, samples):
             )
         },
     }
-    return metrics, matches and inventory_matches and all_calls_executed
+    return metrics, matches and inventory_matches and calls_match
 
 
-def run_benchmark(functions, tool_type, tool_call, dispatch):
-    tools = {name: tool_type(func) for name, func in functions.items()}
+def run_benchmark(runtimes, tool_call, dispatch, cache_factory):
     reset_inventory()
     report = {
-        "evaluation": "uncached_tool_replay",
+        "evaluation": "compiled_tool_cache_replay",
         "replays_per_scenario": REPLAYS,
         "seed_stock": inventory_snapshot(),
         "scenarios": {},
@@ -105,27 +140,30 @@ def run_benchmark(functions, tool_type, tool_call, dispatch):
     for scenario, trace in load_scenarios().items():
         steps = trace["steps"]
         expected_inventory = trace["expected_final_inventory"]
-        _replay(steps, tools, tool_call, dispatch)  # Warmup, excluded from timing.
-        samples = [_replay(steps, tools, tool_call, dispatch) for _ in range(REPLAYS)]
-        metrics, ok = _summarize(steps, expected_inventory, samples)
-        passed &= ok
+        calls = _calls(steps, runtimes, tool_call)
+        strategies = {}
+        for strategy in STRATEGIES:
+            _replay(calls, dispatch, cache_factory, strategy)  # Untimed warmup.
+            samples = [
+                _replay(calls, dispatch, cache_factory, strategy) for _ in range(REPLAYS)
+            ]
+            metrics, ok = _summarize(steps, expected_inventory, samples, strategy)
+            passed &= ok
+            strategies[strategy] = metrics
+            latency_us = metrics["median_latency_ns_per_trace"]["workflow_ns"] / 1_000
+            print(
+                f"{scenario} / {strategy}: {metrics['backend_tool_executions']} backend "
+                f"calls, {metrics['cache_hits']} hits, {latency_us:.1f} µs median per "
+                f"trace, {'PASS' if ok else 'FAIL'}"
+            )
         report["scenarios"][scenario] = {
             "trace": steps,
             "expected_final_inventory": expected_inventory,
-            "strategies": {
-                "no_cache": {"status": "measured", **metrics},
-                "clear_on_write": {"status": "not_measured"},
-                "dependency_aware": {"status": "not_measured"},
-            },
+            "strategies": strategies,
         }
-        latency_us = metrics["median_latency_ns_per_trace"]["workflow_ns"] / 1_000
-        print(
-            f"{scenario}: {metrics['backend_tool_executions']} backend calls, "
-            f"{latency_us:.1f} µs median per trace, {'PASS' if ok else 'FAIL'}"
-        )
 
+    if not passed:
+        raise RuntimeError("Inventory replies, final state, or backend calls failed validation")
     output = Path(__file__).with_name("benchmark-results.json")
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Uncached reference only. Results: {output.name}")
-    if not passed:
-        raise RuntimeError("Inventory trace results did not match the fixture")
+    print(f"Results: {output.name}")

@@ -1,5 +1,5 @@
 {
-  "evaluation": "uncached_tool_replay",
+  "evaluation": "compiled_tool_cache_replay",
   "replays_per_scenario": 30,
   "seed_stock": {
     "north": {
@@ -153,7 +153,12 @@
             1,
             1
           ],
+          "backend_calls_match_expected": true,
           "read_steps": 8,
+          "cache_hits": 0,
+          "hit_rate_per_read": 0.0,
+          "backend_calls_saved": 0,
+          "cache_metrics": {},
           "read_result_mismatches": 0,
           "answers_match_fixture": true,
           "final_inventory_matches_fixture": true,
@@ -180,17 +185,130 @@
             }
           },
           "median_latency_ns_per_trace": {
-            "workflow_ns": 102685.5,
-            "tool_dispatch_total_ns": 98718.5,
-            "backend_total_ns": 17445.5,
-            "tool_dispatch_minus_backend_ns": 80984.0
+            "workflow_ns": 79820.0,
+            "tool_dispatch_total_ns": 74440.5,
+            "backend_total_ns": 14005.0,
+            "tool_dispatch_minus_backend_ns": 59998.5
           }
         },
         "clear_on_write": {
-          "status": "not_measured"
+          "status": "measured",
+          "backend_tool_executions": 7,
+          "backend_calls_by_step": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "backend_calls_match_expected": true,
+          "read_steps": 8,
+          "cache_hits": 3,
+          "hit_rate_per_read": 0.375,
+          "backend_calls_saved": 3,
+          "cache_metrics": {
+            "misses": 5,
+            "stores": 5,
+            "hits": 3,
+            "writes": 2,
+            "entries": 2
+          },
+          "read_result_mismatches": 0,
+          "answers_match_fixture": true,
+          "final_inventory_matches_fixture": true,
+          "answers": [
+            "12",
+            "12",
+            "USB-C charging cable",
+            "USB-C charging cable",
+            "4",
+            "12",
+            "10",
+            "10",
+            "3",
+            "3"
+          ],
+          "final_inventory": {
+            "north": {
+              "A100": 10,
+              "B200": 4
+            },
+            "south": {
+              "A100": 3,
+              "B200": 9
+            }
+          },
+          "median_latency_ns_per_trace": {
+            "workflow_ns": 576061.5,
+            "tool_dispatch_total_ns": 565602.0,
+            "backend_total_ns": 17232.0,
+            "tool_dispatch_minus_backend_ns": 547139.0
+          }
         },
         "dependency_aware": {
-          "status": "not_measured"
+          "status": "measured",
+          "backend_tool_executions": 6,
+          "backend_calls_by_step": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "backend_calls_match_expected": true,
+          "read_steps": 8,
+          "cache_hits": 4,
+          "hit_rate_per_read": 0.5,
+          "backend_calls_saved": 4,
+          "cache_metrics": {
+            "misses": 4,
+            "stores": 4,
+            "hits": 4,
+            "writes": 2,
+            "stale": 1,
+            "entries": 3
+          },
+          "read_result_mismatches": 0,
+          "answers_match_fixture": true,
+          "final_inventory_matches_fixture": true,
+          "answers": [
+            "12",
+            "12",
+            "USB-C charging cable",
+            "USB-C charging cable",
+            "4",
+            "12",
+            "10",
+            "10",
+            "3",
+            "3"
+          ],
+          "final_inventory": {
+            "north": {
+              "A100": 10,
+              "B200": 4
+            },
+            "south": {
+              "A100": 3,
+              "B200": 9
+            }
+          },
+          "median_latency_ns_per_trace": {
+            "workflow_ns": 548881.0,
+            "tool_dispatch_total_ns": 538551.0,
+            "backend_total_ns": 15388.0,
+            "tool_dispatch_minus_backend_ns": 523127.5
+          }
         }
       }
     },
@@ -347,7 +465,12 @@
             1,
             1
           ],
+          "backend_calls_match_expected": true,
           "read_steps": 9,
+          "cache_hits": 0,
+          "hit_rate_per_read": 0.0,
+          "backend_calls_saved": 0,
+          "cache_metrics": {},
           "read_result_mismatches": 0,
           "answers_match_fixture": true,
           "final_inventory_matches_fixture": true,
@@ -375,17 +498,134 @@
             }
           },
           "median_latency_ns_per_trace": {
-            "workflow_ns": 111024.5,
-            "tool_dispatch_total_ns": 106564.5,
-            "backend_total_ns": 18549.0,
-            "tool_dispatch_minus_backend_ns": 87630.0
+            "workflow_ns": 116454.0,
+            "tool_dispatch_total_ns": 109068.5,
+            "backend_total_ns": 19599.5,
+            "tool_dispatch_minus_backend_ns": 89123.5
           }
         },
         "clear_on_write": {
-          "status": "not_measured"
+          "status": "measured",
+          "backend_tool_executions": 7,
+          "backend_calls_by_step": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "backend_calls_match_expected": true,
+          "read_steps": 9,
+          "cache_hits": 4,
+          "hit_rate_per_read": 0.4444444444444444,
+          "backend_calls_saved": 4,
+          "cache_metrics": {
+            "misses": 5,
+            "stores": 5,
+            "hits": 4,
+            "writes": 2,
+            "entries": 3
+          },
+          "read_result_mismatches": 0,
+          "answers_match_fixture": true,
+          "final_inventory_matches_fixture": true,
+          "answers": [
+            "12",
+            "12",
+            "12",
+            "2",
+            "12",
+            "7",
+            "7",
+            "3",
+            "3",
+            "Wireless keyboard",
+            "Wireless keyboard"
+          ],
+          "final_inventory": {
+            "north": {
+              "A100": 7,
+              "B200": 2
+            },
+            "south": {
+              "A100": 3,
+              "B200": 9
+            }
+          },
+          "median_latency_ns_per_trace": {
+            "workflow_ns": 593544.5,
+            "tool_dispatch_total_ns": 582599.0,
+            "backend_total_ns": 17187.5,
+            "tool_dispatch_minus_backend_ns": 565286.5
+          }
         },
         "dependency_aware": {
-          "status": "not_measured"
+          "status": "measured",
+          "backend_tool_executions": 6,
+          "backend_calls_by_step": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "backend_calls_match_expected": true,
+          "read_steps": 9,
+          "cache_hits": 5,
+          "hit_rate_per_read": 0.5555555555555556,
+          "backend_calls_saved": 5,
+          "cache_metrics": {
+            "misses": 4,
+            "stores": 4,
+            "hits": 5,
+            "writes": 2,
+            "stale": 1,
+            "entries": 3
+          },
+          "read_result_mismatches": 0,
+          "answers_match_fixture": true,
+          "final_inventory_matches_fixture": true,
+          "answers": [
+            "12",
+            "12",
+            "12",
+            "2",
+            "12",
+            "7",
+            "7",
+            "3",
+            "3",
+            "Wireless keyboard",
+            "Wireless keyboard"
+          ],
+          "final_inventory": {
+            "north": {
+              "A100": 7,
+              "B200": 2
+            },
+            "south": {
+              "A100": 3,
+              "B200": 9
+            }
+          },
+          "median_latency_ns_per_trace": {
+            "workflow_ns": 572304.0,
+            "tool_dispatch_total_ns": 553965.5,
+            "backend_total_ns": 14833.0,
+            "tool_dispatch_minus_backend_ns": 533802.0
+          }
         }
       }
     }

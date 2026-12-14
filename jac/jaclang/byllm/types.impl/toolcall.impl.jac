@@ -1,6 +1,12 @@
 impl ToolCall.__call__ -> ToolCallResultMsg {
     if self.args is not None {
-        result = self.tool(**self.args);
+        if isinstance(self.tool, Tool) {
+            result = self.tool(**self.args);
+        } else {
+            with cached_call(self.tool, (), self.args) {
+                result = self.tool(**self.args);
+            }
+        }
     } else {
         raise ByLLMError("ToolCall.args is None, expected a dictionary");
     }

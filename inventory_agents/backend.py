@@ -56,11 +56,21 @@ def inventory_snapshot() -> dict[str, dict[str, int]]:
         return {warehouse: counts.copy() for warehouse, counts in _stock.items()}
 
 
+def resource_arguments(arguments: dict) -> dict:
+    """Use the backend's row identity when expanding compiler dependencies."""
+    return {
+        **arguments,
+        "warehouse": arguments["warehouse"].strip().lower(),
+        "sku": arguments["sku"].strip().upper(),
+    }
+
+
 def _lookup(sku: str, warehouse: str) -> tuple[dict[str, int], str]:
-    counts = _stock.get(warehouse.strip().lower())
+    keys = resource_arguments({"sku": sku, "warehouse": warehouse})
+    counts = _stock.get(keys["warehouse"])
     if counts is None:
         raise ValueError("Unknown warehouse")
-    sku = sku.strip().upper()
+    sku = keys["sku"]
     if sku not in counts:
         raise ValueError("Unknown SKU")
     return counts, sku

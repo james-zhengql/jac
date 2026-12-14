@@ -1,5 +1,6 @@
-impl tool_effect(kind: str, reads: list[str] | None = None,
-                 writes: list[str] | None = None) -> any {
+impl tool_effect(
+    kind: str, reads: list[str] | None = None, writes: list[str] | None = None
+) -> any {
     if kind not in ("pure", "read_only", "write", "unknown") {
         raise ValueError("tool_effect expects pure, read_only, write, or unknown");
     }

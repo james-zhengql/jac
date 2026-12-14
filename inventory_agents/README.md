@@ -21,22 +21,35 @@ JAC_BIN=../jac/zig-out/bin/jac
 "$JAC_BIN" run benchmark.jac
 ```
 
-The smoke test and benchmark run offline with the base Jac build. The replay supplies typed arguments from the fixture and uses the same byLLM dispatcher as the live examples. For live runs, install model dependencies and set `OPENAI_API_KEY` in the Git-ignored `.env` file:
+The smoke test checks the inventory functions directly. The benchmark runs offline with the base Jac build. It loads each agent's compiler metadata with `JacRuntime.get_mtir`, checks the allowed tools for that actor, and replays the fixture using byLLM's `ToolCall` and `dispatch_batch`. It fails if the compiler effects are missing or if any expected reply, tool-call ID, backend execution count, or final stock changes.
+
+To test the actual `by llm` loop without an API key, install the [byLLM test dependencies](../jac/jaclang/byllm/tests/TESTING.md#running-it) and run the scripted test. It checks the tool messages the model receives, including a sale with extra whitespace and mixed case.
+
+```sh
+"$JAC_BIN" test test_cache.jac
+```
+
+For live runs, configure the model dependencies and add `OPENAI_API_KEY` to the Git-ignored `.env` file. Both entry points print cache counters. Live prompts can lead to different tool calls and incur model charges.
 
 ```sh
 "$JAC_BIN" install
-# Set OPENAI_API_KEY in .env before running the examples.
 (set -a; . ./.env; "$JAC_BIN" run ask.jac)
 (set -a; . ./.env; "$JAC_BIN" run ask_multi.jac)
 ```
 
-## Uncached reference and caching handoff
+## What the cache checks
 
-The uncached runner uses byLLM's existing `ToolCall` and `dispatch_batch`. It resets stock before every replay, warms up once, and measures 30 replays per scenario. It checks every reply and final inventory against the fixture and verifies that each step executes the backend once. [benchmark-results.json](benchmark-results.json) records those checks, call counts, and median workflow, dispatch, and backend timings. The single-agent and multi-agent fixtures have 10 and 11 tool calls respectively. Those timings describe the uncached reference. Cache hits, invalidation, and speedups require a separate caching-runtime evaluation.
+The agents use one [ToolCache](../jac/jaclang/byllm/README.md#compiler-assisted-tool-caching) per inventory run. Inquiry and order share the same read access in the demo. The order agent alone has write access in the two-agent workflow. The example's fixed partition identifies a shared demo dataset. An application with users must select a trusted partition for each set of equivalent read permissions.
 
-For a later runtime comparison:
+The compiler gives each tool its effect and dependency templates. The runtime binds the arguments and expands `stock:{warehouse}:{sku}` using the backend's SKU and warehouse normalization. A sale of `" a100 "` in `" NORTH "` changes the same resource as `A100` in `north`. An update to north B200 leaves north A100 valid. A sale of north A100 invalidates north A100 in every partition. South A100 and the immutable product descriptions remain valid.
 
-- Replay each scenario in order against the same seeded state, starting each strategy with fresh inventory and an empty cache. Use the named tool and exact arguments from each step. Keep actor identity available for the runtime comparison. The baseline uses actor labels to check tool permissions.
-- Context is the explicit `warehouse` argument. The same SKU has different stock in north and south. Shared reads across agents are meaningful when the tool, arguments, warehouse, and data access agree.
-- A stock read depends on a warehouse and SKU pair. An order agent's write to north B200 leaves north A100 valid. Its write to north A100 must be visible in the inquiry agent's next read. Sale and restock change stock quantities. The product descriptions in this fixture are immutable.
-- The scenarios use a single process and two warehouse contexts. They exercise shared inventory and warehouse isolation. User authorization and distributed cache coherence are outside this fixture.
+## Offline results
+
+The runner warms up once and measures 30 replays for each combination below. Each replay starts with the same seed inventory and an empty cache. The table counts actual backend executions per replay. All strategies process every requested tool call.
+
+| Scenario | No cache | Clear all on write | Check dependencies | Hits per read with dependency checks |
+| --- | ---: | ---: | ---: | ---: |
+| Single agent | 10 | 7 | 6 | 4 of 8 |
+| Inquiry and order | 11 | 7 | 6 | 5 of 9 |
+
+[benchmark-results.json](benchmark-results.json) records each trace, actual replies, per-step backend counts, hit rates, final state and median timings. The selective strategy saves one extra lookup in each trace by keeping A100 after the B200 update. Both cached strategies run every write. The backend here is a locked in-memory dictionary. Cache validation costs more time than these lookups save. The experiment measures avoided backend work and correctness. It cannot establish savings in model tokens, API charges or end-to-end latency on a remote service.

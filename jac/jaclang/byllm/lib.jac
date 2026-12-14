@@ -33,6 +33,9 @@ glob `by = JacRuntime.`by,
          'StreamEvent',
          'Text',
          'Tool',
+         'ToolCache',
+         'SQLiteToolVersions',
+         'file_version',
          'ToolCallResultMsg',
          'Video',
          'register_agent_callback',
@@ -44,13 +47,8 @@ glob `by = JacRuntime.`by,
          'tool_effect'
      ];
 
-"""Declare tool location for static analysis while preserving the callable."""
 def:pub tool_location(location: str) -> any;
 
-"""Declare the cache effect and resource dependencies of a byLLM tool.
-
-Unknown/unannotated tools are never assumed safe for caching. Resource identifiers
-are symbolic names (e.g. "file:{path}") that the runtime must interpret and version.
-"""
-def:pub tool_effect(kind: str, reads: list[str] | None = None,
-                    writes: list[str] | None = None) -> any;
+def:pub tool_effect(
+    kind: str, reads: list[str] | None = None, writes: list[str] | None = None
+) -> any;
