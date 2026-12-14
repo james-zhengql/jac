@@ -53,3 +53,16 @@ The runner warms up once and measures 30 replays for each combination below. Eac
 | Inquiry and order | 11 | 7 | 6 | 5 of 9 |
 
 [benchmark-results.json](benchmark-results.json) records each trace, actual replies, per-step backend counts, hit rates, final state and median timings. The selective strategy saves one extra lookup in each trace by keeping A100 after the B200 update. Both cached strategies run every write. The backend here is a locked in-memory dictionary. Cache validation costs more time than these lookups save. The experiment measures avoided backend work and correctness. It cannot establish savings in model tokens, API charges or end-to-end latency on a remote service.
+
+## Cache timing experiments
+
+From `inventory_agents`, run the timing experiments with the checkout's dev binary:
+
+```sh
+../jac/zig-out/bin/jac run cache_experiments.jac
+```
+
+This runs offline and writes `cache-experiment-results.json`. `cache_experiments_runner.py` uses the same compiled tools, dispatcher, and fixture validation as the baseline benchmark. The report includes the raw timing samples, median, first and third quartiles, and interquartile range (IQR = Q3 − Q1).
+
+- The **delay sweep** measures 100 replays per scenario, policy, and delay after a warmup. It rotates the order of the three policies, resets inventory and cache state every replay, and waits 0, 50, 100, 250, or 1,000 µs inside each backend execution. The wait uses a busy loop to avoid rounding short sleeps. It models elapsed service time without simulating network or database I/O. The first tested delay with a lower median is reported for each policy and scenario. The paired savings are the uncached replay time minus the cached replay time for the same repetition.
+- The **individual call timings** measure 1,000 samples each for the uncached north A100 read, a primed hit, and an empty-cache miss under each cache policy. Read timings include dispatch. Cache setup and priming are outside the timer. The separate invalidation timing measures only the cache's write scope with a primed entry and verifies that the next read misses. It excludes the backend write and the dispatcher.

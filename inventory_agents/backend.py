@@ -17,16 +17,19 @@ _SEED_STOCK = {
 _lock = RLock()
 _stock = {warehouse: counts.copy() for warehouse, counts in _SEED_STOCK.items()}
 _backend_timings = ContextVar("inventory_backend_timings", default=None)
+_backend_delay_ns = ContextVar("inventory_backend_delay_ns", default=0)
 
 
 @contextmanager
-def measure_backend():
-    """Collect one duration per backend execution in the calling context."""
+def measure_backend(*, delay_us=0):
+    """Collect backend durations and optionally simulate per-execution latency."""
     durations = []
     token = _backend_timings.set(durations)
+    delay_token = _backend_delay_ns.set(delay_us * 1_000)
     try:
         yield durations
     finally:
+        _backend_delay_ns.reset(delay_token)
         _backend_timings.reset(token)
 
 
@@ -38,6 +41,12 @@ def _measured(func):
             return func(*args, **kwargs)
         started = perf_counter_ns()
         try:
+            delay_ns = _backend_delay_ns.get()
+            if delay_ns:
+                deadline = started + delay_ns
+                # A spin avoids OS sleep rounding at sub-millisecond delays.
+                while perf_counter_ns() < deadline:
+                    pass
             return func(*args, **kwargs)
         finally:
             durations.append(perf_counter_ns() - started)

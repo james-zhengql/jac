@@ -30,7 +30,7 @@ REPEATS = {
 }
 
 
-def _calls(steps, runtimes, tool_call):
+def build_calls(steps, runtimes, tool_call):
     calls = []
     for step in steps:
         actor, name = step["actor"], step["tool"]
@@ -44,14 +44,14 @@ def _calls(steps, runtimes, tool_call):
     return calls
 
 
-def _replay(calls, dispatch, cache_factory, strategy):
+def replay(calls, dispatch, cache_factory, strategy, *, delay_us=0):
     reset_inventory()
     cache = None if strategy == "no_cache" else cache_factory(strategy)
     scope = nullcontext() if cache is None else cache.scope("inventory-demo")
     answers = []
     backend_calls_by_step = []
     dispatch_ns = 0
-    with scope, measure_backend() as backend_ns:
+    with scope, measure_backend(delay_us=delay_us) as backend_ns:
         started = perf_counter_ns()
         for call in calls:
             executions_before = len(backend_ns)
@@ -77,7 +77,7 @@ def _replay(calls, dispatch, cache_factory, strategy):
     }
 
 
-def _summarize(steps, expected_inventory, samples, strategy):
+def summarize(steps, expected_inventory, samples, strategy):
     expected_answers = [step["expected"] for step in steps]
     first = samples[0]
     matches = all(sample["answers"] == expected_answers for sample in samples)
@@ -140,14 +140,14 @@ def run_benchmark(runtimes, tool_call, dispatch, cache_factory):
     for scenario, trace in load_scenarios().items():
         steps = trace["steps"]
         expected_inventory = trace["expected_final_inventory"]
-        calls = _calls(steps, runtimes, tool_call)
+        calls = build_calls(steps, runtimes, tool_call)
         strategies = {}
         for strategy in STRATEGIES:
-            _replay(calls, dispatch, cache_factory, strategy)  # Untimed warmup.
+            replay(calls, dispatch, cache_factory, strategy)  # Warmup, excluded from results.
             samples = [
-                _replay(calls, dispatch, cache_factory, strategy) for _ in range(REPLAYS)
+                replay(calls, dispatch, cache_factory, strategy) for _ in range(REPLAYS)
             ]
-            metrics, ok = _summarize(steps, expected_inventory, samples, strategy)
+            metrics, ok = summarize(steps, expected_inventory, samples, strategy)
             passed &= ok
             strategies[strategy] = metrics
             latency_us = metrics["median_latency_ns_per_trace"]["workflow_ns"] / 1_000
