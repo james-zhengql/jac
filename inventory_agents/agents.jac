@@ -5,9 +5,13 @@ import from backend {
     restock,
     resource_arguments
 }
+import from cache_activity { TracedToolCache }
 import from jaclang.byllm.lib { ToolCache, tool_effect, tool_location }
 
-def inventory_cache(strategy: str = "dependency_aware") -> ToolCache {
+def inventory_cache(strategy: str = "dependency_aware", trace: bool = False) -> ToolCache {
+    if trace {
+        return TracedToolCache(strategy=strategy, normalize=resource_arguments);
+    }
     return ToolCache(strategy=strategy, normalize=resource_arguments);
 }
 
