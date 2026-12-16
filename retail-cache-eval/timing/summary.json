@@ -1,0 +1,58 @@
+{
+  "off": {
+    "backend_calls": 743,
+    "hits": 0,
+    "samples_ms": [
+      176.948136,
+      174.92583,
+      199.423151
+    ],
+    "median_ms": 176.948136,
+    "min_ms": 174.92583,
+    "max_ms": 199.423151,
+    "backend_reduction_pct": 0.0,
+    "dispatch_ratio": 1.0
+  },
+  "clear_on_write": {
+    "backend_calls": 739,
+    "hits": 4,
+    "samples_ms": [
+      269.067752,
+      286.892313,
+      252.288015
+    ],
+    "median_ms": 269.067752,
+    "min_ms": 252.288015,
+    "max_ms": 286.892313,
+    "backend_reduction_pct": 0.5383580080753702,
+    "dispatch_ratio": 1.5206023532228674
+  },
+  "dependency_aware": {
+    "backend_calls": 734,
+    "hits": 9,
+    "samples_ms": [
+      262.74443,
+      261.774746,
+      250.650714
+    ],
+    "median_ms": 261.774746,
+    "min_ms": 250.650714,
+    "max_ms": 262.74443,
+    "backend_reduction_pct": 1.2113055181695829,
+    "dispatch_ratio": 1.4793868526538194
+  },
+  "cross_task_catalog": {
+    "backend_calls": 673,
+    "hits": 70,
+    "samples_ms": [
+      337.363918,
+      359.891739,
+      329.743802
+    ],
+    "median_ms": 337.363918,
+    "min_ms": 329.743802,
+    "max_ms": 359.891739,
+    "backend_reduction_pct": 9.421265141318978,
+    "dispatch_ratio": 1.9065694933344763
+  }
+}

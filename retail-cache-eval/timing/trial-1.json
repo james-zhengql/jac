@@ -1,0 +1,6048 @@
+{
+  "tasks": {
+    "97": {
+      "off": {
+        "dispatch_ns": 1382209,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2934958,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1744085,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2564708,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 3,
+          "catalog_entries": 1,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "83": {
+      "off": {
+        "dispatch_ns": 1391417,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2175417,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2507583,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2194167,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6,
+          "catalog_entries": 1,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "99": {
+      "off": {
+        "dispatch_ns": 1621959,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2399083,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2457503,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4042626,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "entries": 6,
+          "catalog_entries": 3,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "102": {
+      "off": {
+        "dispatch_ns": 1802459,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2775668,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2494957,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4318125,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 4,
+          "catalog_entries": 5,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "33": {
+      "off": {
+        "dispatch_ns": 824500,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1185249,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1358167,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1196167,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3,
+          "catalog_entries": 5,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "12": {
+      "off": {
+        "dispatch_ns": 1493126,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1900917,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3395209,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2135584,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "catalog_entries": 5,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "37": {
+      "off": {
+        "dispatch_ns": 1000668,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1502959,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1406084,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1538126,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "catalog_entries": 5,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "86": {
+      "off": {
+        "dispatch_ns": 2334292,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3304752,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 7563040,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4200750,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 7,
+          "catalog_entries": 6,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "38": {
+      "off": {
+        "dispatch_ns": 2025667,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2302374,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2485959,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2436584,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "catalog_entries": 6,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "27": {
+      "off": {
+        "dispatch_ns": 1688709,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2515418,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2450749,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 7
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3390458,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 6,
+          "catalog_entries": 7,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "64": {
+      "off": {
+        "dispatch_ns": 1450501,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2105001,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2039001,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2906834,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 5,
+          "catalog_entries": 8,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "28": {
+      "off": {
+        "dispatch_ns": 1747793,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2760124,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2570209,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2638791,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 6,
+          "catalog_entries": 8,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "42": {
+      "off": {
+        "dispatch_ns": 1794335,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2725918,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 4,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 4444040,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 4,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3419291,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 4,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 8,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "95": {
+      "off": {
+        "dispatch_ns": 1548292,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2009167,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2088083,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2899000,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 9,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "109": {
+      "off": {
+        "dispatch_ns": 1214291,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1570625,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1650166,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1629792,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2,
+          "hits": 0,
+          "catalog_entries": 9,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "67": {
+      "off": {
+        "dispatch_ns": 134875,
+        "backend_calls": 1,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 271125,
+        "backend_calls": 1,
+        "trace_mismatches": 0,
+        "metrics": {
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 312000,
+        "backend_calls": 1,
+        "trace_mismatches": 0,
+        "metrics": {
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 282125,
+        "backend_calls": 1,
+        "trace_mismatches": 0,
+        "metrics": {
+          "writes": 1,
+          "entries": 0,
+          "misses": 0,
+          "stores": 0,
+          "hits": 0,
+          "catalog_entries": 9,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "93": {
+      "off": {
+        "dispatch_ns": 1382793,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2078167,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1986666,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2889332,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 9,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "15": {
+      "off": {
+        "dispatch_ns": 1349500,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2091291,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2047250,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2858667,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 9,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "65": {
+      "off": {
+        "dispatch_ns": 788292,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1149333,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1132542,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1165791,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 9,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "70": {
+      "off": {
+        "dispatch_ns": 1767207,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2880166,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2584252,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 7
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3529750,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 10,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "84": {
+      "off": {
+        "dispatch_ns": 1446958,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2223125,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2150209,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2099251,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 10,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "19": {
+      "off": {
+        "dispatch_ns": 1879540,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2970251,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2949586,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 3,
+          "entries": 7
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4640708,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 3,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 12,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "91": {
+      "off": {
+        "dispatch_ns": 1772458,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2963000,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2642917,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 7
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4582293,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 14,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "6": {
+      "off": {
+        "dispatch_ns": 1482502,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2321125,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3567582,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3929625,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 16,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "82": {
+      "off": {
+        "dispatch_ns": 2960750,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2590998,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2396500,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2485083,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 16,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "73": {
+      "off": {
+        "dispatch_ns": 1466127,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2092917,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2157416,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1921915,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 16,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "0": {
+      "off": {
+        "dispatch_ns": 1380624,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2026751,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2061208,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4035708,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 18,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "14": {
+      "off": {
+        "dispatch_ns": 1749834,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2392251,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2610333,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2426793,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 18,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "49": {
+      "off": {
+        "dispatch_ns": 1624835,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2768377,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2425583,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 7
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2463041,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 7,
+          "hits": 0,
+          "catalog_entries": 18,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "77": {
+      "off": {
+        "dispatch_ns": 1124833,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1834791,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1743834,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2781875,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 19,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "13": {
+      "off": {
+        "dispatch_ns": 1727165,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2375043,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2297500,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2308541,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 19,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "75": {
+      "off": {
+        "dispatch_ns": 1610792,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2171208,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2223791,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3231293,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 20,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "31": {
+      "off": {
+        "dispatch_ns": 1195333,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2014082,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1928125,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1992583,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 20,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "16": {
+      "off": {
+        "dispatch_ns": 1595249,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2473209,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2513625,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 3,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2392792,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 3,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 20,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "81": {
+      "off": {
+        "dispatch_ns": 2240500,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3241581,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3491624,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3270750,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 20,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "29": {
+      "off": {
+        "dispatch_ns": 2045582,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3087417,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3121583,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4671666,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 6,
+          "hits": 1,
+          "catalog_entries": 21,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "34": {
+      "off": {
+        "dispatch_ns": 1335291,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2026917,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1964708,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2024749,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 21,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "100": {
+      "off": {
+        "dispatch_ns": 3343793,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3673917,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 10,
+          "stores": 10,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3874000,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 10,
+          "stores": 10,
+          "writes": 2,
+          "entries": 10
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 6078668,
+        "backend_calls": 11,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 2,
+          "entries": 7,
+          "hits": 1,
+          "catalog_entries": 23,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "78": {
+      "off": {
+        "dispatch_ns": 2310374,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2945166,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2938584,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 3,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3836333,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 3,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 24,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "74": {
+      "off": {
+        "dispatch_ns": 1812790,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2756291,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2624043,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "hits": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3556332,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "hits": 2,
+          "entries": 5,
+          "catalog_entries": 24,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "62": {
+      "off": {
+        "dispatch_ns": 949166,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1599166,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1479626,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1503584,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 24,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "107": {
+      "off": {
+        "dispatch_ns": 1200457,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1797958,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1784085,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2601334,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 24,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "41": {
+      "off": {
+        "dispatch_ns": 1441458,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2243457,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2320876,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3101876,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 24,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "85": {
+      "off": {
+        "dispatch_ns": 1732334,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2375083,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2260960,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3435666,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 24,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "22": {
+      "off": {
+        "dispatch_ns": 1113291,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1575209,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1793542,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 2,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1603125,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 2,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 24,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "3": {
+      "off": {
+        "dispatch_ns": 2475500,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3004209,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2860001,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 1,
+          "entries": 9
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4427085,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 1,
+          "entries": 7,
+          "hits": 1,
+          "catalog_entries": 25,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "71": {
+      "off": {
+        "dispatch_ns": 1594293,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2667626,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2508208,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4100917,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 26,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "66": {
+      "off": {
+        "dispatch_ns": 1013542,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1435751,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1372376,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1333834,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "111": {
+      "off": {
+        "dispatch_ns": 1488790,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2722375,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2109667,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3001749,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 1,
+          "catalog_entries": 26,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "45": {
+      "off": {
+        "dispatch_ns": 1010000,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1508250,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1415001,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1591582,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "89": {
+      "off": {
+        "dispatch_ns": 1679668,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2628208,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "hits": 1,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2465123,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "hits": 1,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4334334,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "hits": 3,
+          "writes": 1,
+          "entries": 4,
+          "catalog_entries": 26,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "63": {
+      "off": {
+        "dispatch_ns": 1349582,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2090875,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2029208,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2826959,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 26,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "2": {
+      "off": {
+        "dispatch_ns": 1901500,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3275334,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2887958,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 1,
+          "entries": 9
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4551209,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 7,
+          "hits": 2,
+          "catalog_entries": 26,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "110": {
+      "off": {
+        "dispatch_ns": 1225167,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1598918,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1628792,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1605625,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2,
+          "hits": 0,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "54": {
+      "off": {
+        "dispatch_ns": 2053833,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1860209,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1838250,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1927417,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "writes": 1,
+          "entries": 0,
+          "stores": 0,
+          "hits": 0,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "26": {
+      "off": {
+        "dispatch_ns": 802625,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1204459,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1154125,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1152750,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2,
+          "hits": 0,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "79": {
+      "off": {
+        "dispatch_ns": 1142167,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1826958,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1783583,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2612708,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 26,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "55": {
+      "off": {
+        "dispatch_ns": 4269001,
+        "backend_calls": 16,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 5708624,
+        "backend_calls": 16,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 12,
+          "stores": 10,
+          "writes": 4,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 5638167,
+        "backend_calls": 14,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 10,
+          "stores": 8,
+          "writes": 4,
+          "hits": 2,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 5564250,
+        "backend_calls": 14,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 10,
+          "stores": 8,
+          "writes": 4,
+          "hits": 2,
+          "entries": 8,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "44": {
+      "off": {
+        "dispatch_ns": 1122543,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1800709,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1725833,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2552668,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 26,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "51": {
+      "off": {
+        "dispatch_ns": 1289874,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1917709,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1873917,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1919042,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "57": {
+      "off": {
+        "dispatch_ns": 902000,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1448124,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1391499,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1377709,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 26,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "98": {
+      "off": {
+        "dispatch_ns": 2445124,
+        "backend_calls": 13,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3674168,
+        "backend_calls": 13,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 4,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3758334,
+        "backend_calls": 13,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 4,
+          "entries": 9
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 6160540,
+        "backend_calls": 11,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 4,
+          "entries": 6,
+          "hits": 2,
+          "catalog_entries": 27,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "18": {
+      "off": {
+        "dispatch_ns": 1163584,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1722751,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1793583,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2591582,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 27,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "101": {
+      "off": {
+        "dispatch_ns": 1788710,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2704752,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2660706,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 3,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4406626,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 3,
+          "entries": 4,
+          "hits": 2,
+          "catalog_entries": 27,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "105": {
+      "off": {
+        "dispatch_ns": 1211000,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1826958,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1838459,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3054749,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 28,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "40": {
+      "off": {
+        "dispatch_ns": 1433458,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2243791,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2034833,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1947666,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 28,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "50": {
+      "off": {
+        "dispatch_ns": 580209,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 871166,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 1,
+          "stores": 1,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 897583,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 1,
+          "stores": 1,
+          "writes": 1,
+          "entries": 1
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 912917,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 1,
+          "stores": 1,
+          "writes": 1,
+          "entries": 1,
+          "hits": 0,
+          "catalog_entries": 28,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "106": {
+      "off": {
+        "dispatch_ns": 3206543,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 4248709,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 5,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 4254167,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 5,
+          "writes": 2,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 5075708,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 28,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "52": {
+      "off": {
+        "dispatch_ns": 1185499,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1673251,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1697209,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2797793,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 28,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "59": {
+      "off": {
+        "dispatch_ns": 1278668,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2129126,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2039124,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2017998,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 28,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "30": {
+      "off": {
+        "dispatch_ns": 942750,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1389335,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1333375,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1344251,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 28,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "4": {
+      "off": {
+        "dispatch_ns": 2209335,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3209999,
+        "backend_calls": 11,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "hits": 1,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3379916,
+        "backend_calls": 11,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "hits": 1,
+          "writes": 2,
+          "entries": 9
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4861710,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "hits": 3,
+          "writes": 2,
+          "entries": 7,
+          "catalog_entries": 28,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "60": {
+      "off": {
+        "dispatch_ns": 1144710,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1728416,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1720750,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2707665,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 28,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "23": {
+      "off": {
+        "dispatch_ns": 2298583,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3498874,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3423209,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 3,
+          "entries": 9
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 6115624,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 3,
+          "entries": 6,
+          "hits": 2,
+          "catalog_entries": 29,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "43": {
+      "off": {
+        "dispatch_ns": 1337667,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2075375,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2076584,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2873292,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 30,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "69": {
+      "off": {
+        "dispatch_ns": 1263458,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1953540,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1964918,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1897791,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 30,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "94": {
+      "off": {
+        "dispatch_ns": 1361209,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2190665,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1994292,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2884373,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 30,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "53": {
+      "off": {
+        "dispatch_ns": 1575626,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 12499752,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3053586,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2505167,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 30,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "10": {
+      "off": {
+        "dispatch_ns": 1432834,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2163417,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1639582,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2532374,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2,
+          "hits": 0,
+          "catalog_entries": 30,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "87": {
+      "off": {
+        "dispatch_ns": 1762208,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1488874,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "entries": 2
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1414250,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "entries": 2
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1392125,
+        "backend_calls": 2,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "entries": 2,
+          "hits": 0,
+          "catalog_entries": 30,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "1": {
+      "off": {
+        "dispatch_ns": 1376416,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2035790,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2082958,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3533292,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 2,
+          "catalog_entries": 30,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "7": {
+      "off": {
+        "dispatch_ns": 1338375,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2071248,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2030001,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4062668,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 2,
+          "catalog_entries": 30,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "58": {
+      "off": {
+        "dispatch_ns": 1365542,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2110791,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2007917,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3776708,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 31,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "32": {
+      "off": {
+        "dispatch_ns": 1388749,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2075376,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2086751,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2486249,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 31,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "92": {
+      "off": {
+        "dispatch_ns": 1087333,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1648207,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1655749,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1629959,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 31,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "108": {
+      "off": {
+        "dispatch_ns": 1287334,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1940834,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2004499,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1891042,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 31,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "35": {
+      "off": {
+        "dispatch_ns": 1497292,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1941207,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1877250,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1831999,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "writes": 1,
+          "entries": 0,
+          "stores": 0,
+          "hits": 0,
+          "catalog_entries": 31,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "5": {
+      "off": {
+        "dispatch_ns": 1620750,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2538792,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2487290,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4095498,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4,
+          "hits": 2,
+          "catalog_entries": 31,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "80": {
+      "off": {
+        "dispatch_ns": 1738542,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2323001,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2360085,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3241167,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 2,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 31,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "48": {
+      "off": {
+        "dispatch_ns": 1399458,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2226791,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2231208,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2121749,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 31,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "112": {
+      "off": {
+        "dispatch_ns": 1915458,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3031957,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2858458,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4613208,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6,
+          "hits": 2,
+          "catalog_entries": 31,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "9": {
+      "off": {
+        "dispatch_ns": 1322458,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2104001,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2003417,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3553917,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 2,
+          "catalog_entries": 31,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "56": {
+      "off": {
+        "dispatch_ns": 1306251,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1977250,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2056750,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2816834,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 31,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "25": {
+      "off": {
+        "dispatch_ns": 1393836,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2087458,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2138084,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2107543,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 31,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "61": {
+      "off": {
+        "dispatch_ns": 1001958,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1535459,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1489126,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2287709,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2,
+          "hits": 1,
+          "catalog_entries": 31,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "36": {
+      "off": {
+        "dispatch_ns": 1832706,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2871249,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2829751,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 1,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 6745459,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 3,
+          "hits": 4,
+          "catalog_entries": 32,
+          "catalog_hits": 4,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "46": {
+      "off": {
+        "dispatch_ns": 995792,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1493166,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1455250,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1406626,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 32,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "72": {
+      "off": {
+        "dispatch_ns": 1132668,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1679876,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1704000,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3040083,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 1,
+          "catalog_entries": 32,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "21": {
+      "off": {
+        "dispatch_ns": 1507833,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2215210,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2283001,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3905250,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 34,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "76": {
+      "off": {
+        "dispatch_ns": 1980125,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3117292,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2892084,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 2,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3742959,
+        "backend_calls": 9,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 2,
+          "entries": 7,
+          "hits": 1,
+          "catalog_entries": 34,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "11": {
+      "off": {
+        "dispatch_ns": 1887042,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2758751,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2512415,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "hits": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2536165,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "hits": 1,
+          "entries": 4,
+          "catalog_entries": 34,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "90": {
+      "off": {
+        "dispatch_ns": 1772501,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2357502,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2445875,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2332333,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 0,
+          "catalog_entries": 34,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "47": {
+      "off": {
+        "dispatch_ns": 975166,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1401417,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1508667,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1500459,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 34,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "8": {
+      "off": {
+        "dispatch_ns": 1664999,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2563666,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2614874,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 7,
+          "stores": 7,
+          "writes": 1,
+          "entries": 7
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 4129043,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5,
+          "hits": 2,
+          "catalog_entries": 34,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "113": {
+      "off": {
+        "dispatch_ns": 1629916,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2445417,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2371418,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2535542,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 2,
+          "entries": 6,
+          "hits": 0,
+          "catalog_entries": 34,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "17": {
+      "off": {
+        "dispatch_ns": 973959,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1536334,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1484376,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1424917,
+        "backend_calls": 4,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 1,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 34,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "68": {
+      "off": {
+        "dispatch_ns": 780291,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1173332,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1133332,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 1125124,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 34,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "96": {
+      "off": {
+        "dispatch_ns": 1447457,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2270792,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2263416,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 2,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2992291,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 2,
+          "entries": 4,
+          "hits": 1,
+          "catalog_entries": 34,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "88": {
+      "off": {
+        "dispatch_ns": 1858376,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2735374,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2752793,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 5
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3705959,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 5,
+          "stores": 5,
+          "writes": 1,
+          "entries": 4,
+          "hits": 0,
+          "catalog_entries": 35,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "104": {
+      "off": {
+        "dispatch_ns": 2865790,
+        "backend_calls": 13,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 4274165,
+        "backend_calls": 13,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 10,
+          "stores": 10,
+          "writes": 3,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 4153872,
+        "backend_calls": 12,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 3,
+          "hits": 1,
+          "entries": 9
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 6013915,
+        "backend_calls": 11,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 8,
+          "stores": 8,
+          "writes": 3,
+          "hits": 2,
+          "entries": 7,
+          "catalog_entries": 36,
+          "catalog_hits": 1,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "103": {
+      "off": {
+        "dispatch_ns": 1582458,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2184374,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 2,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2222791,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 2,
+          "entries": 3
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2224584,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 3,
+          "stores": 3,
+          "writes": 2,
+          "entries": 3,
+          "hits": 0,
+          "catalog_entries": 36,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "39": {
+      "off": {
+        "dispatch_ns": 1103667,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 1623124,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 1700210,
+        "backend_calls": 5,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 4,
+          "stores": 4,
+          "writes": 1,
+          "entries": 4
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 3230708,
+        "backend_calls": 3,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 2,
+          "stores": 2,
+          "writes": 1,
+          "entries": 2,
+          "hits": 2,
+          "catalog_entries": 36,
+          "catalog_hits": 2,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "20": {
+      "off": {
+        "dispatch_ns": 2083957,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 3294374,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 1,
+          "entries": 1
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 3114293,
+        "backend_calls": 10,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 9,
+          "stores": 9,
+          "writes": 1,
+          "stale": 1,
+          "entries": 8
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 6203168,
+        "backend_calls": 7,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "writes": 1,
+          "stale": 1,
+          "entries": 4,
+          "hits": 3,
+          "catalog_entries": 37,
+          "catalog_hits": 3,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    },
+    "24": {
+      "off": {
+        "dispatch_ns": 1607500,
+        "backend_calls": 8,
+        "trace_mismatches": 0,
+        "metrics": {
+          "hits": 0
+        }
+      },
+      "clear_on_write": {
+        "dispatch_ns": 2255916,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "hits": 2,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "dependency_aware": {
+        "dispatch_ns": 2236916,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "hits": 2,
+          "entries": 6
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      },
+      "cross_task_catalog": {
+        "dispatch_ns": 2347750,
+        "backend_calls": 6,
+        "trace_mismatches": 0,
+        "metrics": {
+          "misses": 6,
+          "stores": 6,
+          "hits": 2,
+          "entries": 6,
+          "catalog_entries": 37,
+          "catalog_hits": 0,
+          "catalog_invalidations": 0
+        },
+        "matches_uncached": true,
+        "database_matches_uncached": true
+      }
+    }
+  },
+  "totals": {
+    "off": {
+      "dispatch_ns": 176948136,
+      "backend_calls": 743,
+      "hits": 0,
+      "trace_mismatches": 0,
+      "tasks_different_from_uncached": 0
+    },
+    "clear_on_write": {
+      "dispatch_ns": 269067752,
+      "backend_calls": 739,
+      "hits": 4,
+      "trace_mismatches": 0,
+      "tasks_different_from_uncached": 0
+    },
+    "dependency_aware": {
+      "dispatch_ns": 262744430,
+      "backend_calls": 734,
+      "hits": 9,
+      "trace_mismatches": 0,
+      "tasks_different_from_uncached": 0
+    },
+    "cross_task_catalog": {
+      "dispatch_ns": 337363918,
+      "backend_calls": 673,
+      "hits": 70,
+      "catalog_hits": 61,
+      "trace_mismatches": 0,
+      "tasks_different_from_uncached": 0
+    }
+  }
+}

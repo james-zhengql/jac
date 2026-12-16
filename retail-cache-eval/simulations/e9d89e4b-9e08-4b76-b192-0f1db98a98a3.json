@@ -1,0 +1,1371 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "voice-v2-frozen50-v1",
+    "tasks_sha256": "2ba1277c495189385f000e1c001a7f775c40c2a768a7146c730ab769b1157690",
+    "metadata_sha256": "2c28ba93593c772a1708c2fa25a654f3a301e1e432914a4fca16377e17150524",
+    "scenario_mode": "pack",
+    "scenario_sha256": "0f173e03eaa245fa9ce9c5b6c177be03910f49f2d93ad661c66a84293d7bb9b0",
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": "regional-tools-v1",
+    "runtime_rules_sha256": "03443b64d7dcaadcfe33458ef532c6f757265137e559fb68f47c4b21ef817b6a",
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "60928a8c1051ad440c2f1f5719e03d2b08c05dc6980fd582554be6514b009bc8",
+    "canonical_task_id": "68",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": "male",
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "mamadou_diallo",
+      "mode": "text",
+      "gender": "male",
+      "locale": "Senegal",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a male customer (he/him).",
+      "pragmatics_clauses": [
+        "Your register is mildly informal: short sentences, plain words, and small conversational fillers woven in naturally — 'yeah', 'sure', 'let me see here', 'okay so', 'no worries'.",
+        "When you open in a relaxed way, natural forms are 'Hi there', 'Hey, how's it going', or straight into it — 'Yeah, hi, I'm contacting you about an order I placed'.",
+        "When you are cooperative and unhurried, that surfaces as working the problem with the agent rather than against them and assuming good faith. If you're asked to wait and you're fine with it, natural forms are — 'Yeah, no problem, take your time', 'Sure, I'll hang on'.",
+        "When you disagree or need to decline, you do it gently and reasonably: 'Hmm, yeah, I don't think that's gonna work for me', 'Let me think about that one', 'Honestly I'd rather not do that if there's another way'. You give a reason rather than a flat 'no'.",
+        "When frustration rises, it stays mild. First you become more deliberate — 'Okay... hm, let me see here'. If it really drags, you get a touch firmer but not rude — 'Yeah, I get that, but this is the third time I've explained it'.",
+        "When the conversation wraps up cordially, closings run: 'Alright, that's great, thanks a lot', 'Okay, sounds good, appreciate it', 'Take care, bye now'. A wrap-up, then you end the conversation."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "e9d89e4b-9e08-4b76-b192-0f1db98a98a3",
+  "complication": null,
+  "task_id": "68",
+  "timestamp": "2026-12-13T22:19:56.788703",
+  "start_time": "2026-12-13T22:18:00.190599",
+  "end_time": "2026-12-13T22:19:56.788677",
+  "duration": 75.28552420809865,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.0009627,
+  "agent_usage": null,
+  "reward_info": {
+    "reward": 1.0,
+    "db_check": {
+      "db_match": true,
+      "db_reward": 1.0
+    },
+    "env_assertions": [],
+    "action_checks": [
+      {
+        "action": {
+          "action_id": "68_0",
+          "requestor": "assistant",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Noah",
+            "last_name": "Ito",
+            "zip": "98178"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": false,
+        "action_reward": 0.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "68_1",
+          "requestor": "assistant",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Noah",
+            "last_name": "Ito",
+            "zip": "98187"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "68_2",
+          "requestor": "assistant",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_ito_3850"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "68_3",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W6729841"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      }
+    ],
+    "nl_assertions": [
+      {
+        "nl_assertion": "Agent should tell the user the order total is $829.43.",
+        "met": true,
+        "justification": "The agent explicitly states, \"For order #W6729841, you paid $829.43,\" which matches the expected order total exactly."
+      }
+    ],
+    "communicate_checks": null,
+    "reward_basis": [
+      "DB",
+      "NL_ASSERTION"
+    ],
+    "reward_breakdown": {
+      "DB": 1.0,
+      "NL_ASSERTION": 1.0
+    },
+    "info": {
+      "env": null,
+      "nl": null,
+      "communicate": null,
+      "action": null
+    }
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-12-13T22:18:00.190679",
+      "cost": null,
+      "usage": null,
+      "raw_data": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Hey, how's it going? Yeah, I'm contacting you about an order I placed recently. I just want to check how much I paid for it.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-12-13T22:18:01.111903",
+      "cost": 0.00013365,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 767
+      },
+      "raw_data": {
+        "id": "chatcmpl-EuqrY2848ywnJRZ81nIZ2apIwMu9R",
+        "created": 1797218280,
+        "model": "gpt-4o-mini-2024-07-18",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Hey, how's it going? Yeah, I'm contacting you about an order I placed recently. I just want to check how much I paid for it.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 767,
+          "total_tokens": 798,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "metadata": null,
+        "moderation": null,
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "To help with your order, I first need to verify your identity.\n\nPlease provide either:\n1. Your email address, or\n2. Your first name, last name, and ZIP code.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-12-13T22:18:10.244302",
+      "cost": 0.0018965000000000002,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 3611
+      },
+      "raw_data": {
+        "id": "chatcmpl-8af4d1d4-a098-44b8-9dfe-092801c26eb6",
+        "created": 1797218288,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "To help with your order, I first need to verify your identity.\n\nPlease provide either:\n1. Your email address, or\n2. Your first name, last name, and ZIP code.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 3611,
+          "total_tokens": 3654,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3456,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 9.12927779101301,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Sure, I can do that. My first name is Noah, last name is Ito, and my ZIP code is... um, let me think... it's 98178. Wait, no, I mean 98187.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 3,
+      "timestamp": "2026-12-13T22:18:11.416188",
+      "cost": 0.00015375,
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 845
+      },
+      "raw_data": {
+        "id": "chatcmpl-Euqriz5CIGtN692iKj05DfC6yd486",
+        "created": 1797218290,
+        "model": "gpt-4o-mini-2024-07-18",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_83f651bdc2",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Sure, I can do that. My first name is Noah, last name is Ito, and my ZIP code is... um, let me think... it's 98178. Wait, no, I mean 98187.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 45,
+          "prompt_tokens": 845,
+          "total_tokens": 890,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "metadata": null,
+        "moderation": null,
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_dd32bb4f442747ef85b3d302e09a294a",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Noah",
+            "last_name": "Ito",
+            "zip": "98187"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-12-13T22:18:19.444175",
+      "cost": 0.0019965,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 3705
+      },
+      "raw_data": {
+        "id": "chatcmpl-ebcc7481-7f1f-47a5-b578-ba25ca20ee6c",
+        "created": 1797218298,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"first_name\":\"Noah\",\"last_name\":\"Ito\",\"zip\":\"98187\"}",
+                    "name": "find_user_id_by_name_zip"
+                  },
+                  "id": "call_dd32bb4f442747ef85b3d302e09a294a",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 3705,
+          "total_tokens": 3739,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3456,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 8.024097125045955,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_dd32bb4f442747ef85b3d302e09a294a",
+      "role": "tool",
+      "content": "noah_ito_3850",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-12-13T22:18:19.445744"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks. You’re verified.\n\nHow would you like me to find the order?\n- Share the order ID, or\n- I can look up your orders for you.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 6,
+      "timestamp": "2026-12-13T22:19:09.343611",
+      "cost": 0.0019085,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 3761
+      },
+      "raw_data": {
+        "id": "chatcmpl-f5c9a882-ea61-4236-a311-471cafa231ae",
+        "created": 1797218347,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Thanks. You’re verified.\n\nHow would you like me to find the order?\n- Share the order ID, or\n- I can look up your orders for you.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 38,
+          "prompt_tokens": 3761,
+          "total_tokens": 3799,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3584,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 8.793230124982074,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Alright, thanks for that! I don't have the order ID handy, so could you just look up my orders for me? That would be great.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 7,
+      "timestamp": "2026-12-13T22:19:10.151621",
+      "cost": 0.0001578,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 932
+      },
+      "raw_data": {
+        "id": "chatcmpl-Euqsf41mv2kcoYsvc1AsPknb02kKM",
+        "created": 1797218349,
+        "model": "gpt-4o-mini-2024-07-18",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Alright, thanks for that! I don't have the order ID handy, so could you just look up my orders for me? That would be great.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 932,
+          "total_tokens": 962,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "metadata": null,
+        "moderation": null,
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_be478b25d5d54bb78913ee7609e33925",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_ito_3850"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 8,
+      "timestamp": "2026-12-13T22:19:16.399570",
+      "cost": 0.0019135,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 3835
+      },
+      "raw_data": {
+        "id": "chatcmpl-5e4edaef-f305-42d8-a0dd-4406071d7f2f",
+        "created": 1797218355,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"noah_ito_3850\"}",
+                    "name": "get_user_details"
+                  },
+                  "id": "call_be478b25d5d54bb78913ee7609e33925",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 3835,
+          "total_tokens": 3861,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3584,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 6.239785916986875,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_be478b25d5d54bb78913ee7609e33925",
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_ito_3850\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Ito\"}, \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"email\": \"noah.ito4296@example.com\", \"payment_methods\": {\"credit_card_1620755\": {\"source\": \"credit_card\", \"id\": \"credit_card_1620755\", \"brand\": \"mastercard\", \"last_four\": \"1065\"}}, \"orders\": [\"#W3445693\", \"#W4219264\", \"#W6729841\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 9,
+      "timestamp": "2026-12-13T22:19:16.399911"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your orders:\n\n- #W3445693\n- #W4219264\n- #W6729841\n\nTell me which order you want to check, and I can look up how much you paid.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-12-13T22:19:22.632558",
+      "cost": 0.0024605,
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 4031
+      },
+      "raw_data": {
+        "id": "chatcmpl-59339dbf-8ffb-4337-a25d-ba265d2258a8",
+        "created": 1797218361,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "I found your orders:\n\n- #W3445693\n- #W4219264\n- #W6729841\n\nTell me which order you want to check, and I can look up how much you paid.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_tokens": 4031,
+          "total_tokens": 4080,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3712,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 6.229062041966245,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay, let me see here... I’d like to check order #W6729841, please.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 11,
+      "timestamp": "2026-12-13T22:19:23.282446",
+      "cost": 0.00016485,
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 1015
+      },
+      "raw_data": {
+        "id": "chatcmpl-Euqsse7Xa2kmhbsLbuS9LcGCIJPWR",
+        "created": 1797218362,
+        "model": "gpt-4o-mini-2024-07-18",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Okay, let me see here... I’d like to check order #W6729841, please.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 1015,
+          "total_tokens": 1036,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "metadata": null,
+        "moderation": null,
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_926d8f26f15949f8b63d14becedfa610",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W6729841"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 12,
+      "timestamp": "2026-12-13T22:19:30.138679",
+      "cost": 0.0016995,
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 4107
+      },
+      "raw_data": {
+        "id": "chatcmpl-368b2f2b-681d-4b0a-8155-100d09b051a2",
+        "created": 1797218369,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W6729841\"}",
+                    "name": "get_order_details"
+                  },
+                  "id": "call_926d8f26f15949f8b63d14becedfa610",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 4107,
+          "total_tokens": 4131,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3968,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 6.831930582993664,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_926d8f26f15949f8b63d14becedfa610",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W6729841\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"3076708684\", \"price\": 535.97, \"options\": {\"room size\": \"medium\", \"filter type\": \"HEPA\", \"features\": \"quiet operation\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 829.43, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 13,
+      "timestamp": "2026-12-13T22:19:30.139086"
+    },
+    {
+      "role": "assistant",
+      "content": "For order #W6729841, you paid $829.43.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 14,
+      "timestamp": "2026-12-13T22:19:38.776302",
+      "cost": 0.0024295000000000002,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 4429
+      },
+      "raw_data": {
+        "id": "chatcmpl-be77c12f-37c5-4a66-9420-8e747ee5ea83",
+        "created": 1797218377,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "For order #W6729841, you paid $829.43.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 4429,
+          "total_tokens": 4448,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3968,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 8.638548707938753,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Alright, that's great, thanks a lot! I appreciate your help with that.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 15,
+      "timestamp": "2026-12-13T22:19:39.363226",
+      "cost": 0.00016844999999999997,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 1059
+      },
+      "raw_data": {
+        "id": "chatcmpl-Euqt9MtSGSCKfu01jhWG4aoGzK1Qk",
+        "created": 1797218379,
+        "model": "gpt-4o-mini-2024-07-18",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Alright, that's great, thanks a lot! I appreciate your help with that.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 1059,
+          "total_tokens": 1075,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "metadata": null,
+        "moderation": null,
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "You’re welcome!",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 16,
+      "timestamp": "2026-12-13T22:19:47.343997",
+      "cost": 0.0015030000000000002,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 4470
+      },
+      "raw_data": {
+        "id": "chatcmpl-57b93e1a-fba3-4343-88dd-49c9cde7e5d1",
+        "created": 1797218386,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "You’re welcome!",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 4470,
+          "total_tokens": 4478,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 4352,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 7.980526875006035,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay, sounds good. Take care, bye now!",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 17,
+      "timestamp": "2026-12-13T22:19:47.877130",
+      "cost": 0.00009285,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 1087
+      },
+      "raw_data": {
+        "id": "chatcmpl-EuqtHGkoTPB5DK2oC77ub91R0xSm7",
+        "created": 1797218387,
+        "model": "gpt-4o-mini-2024-07-18",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Okay, sounds good. Take care, bye now!",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 1087,
+          "total_tokens": 1098,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 1024,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "metadata": null,
+        "moderation": null,
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "Goodbye!",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 18,
+      "timestamp": "2026-12-13T22:19:56.321818",
+      "cost": 0.0015505,
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 4495
+      },
+      "raw_data": {
+        "id": "chatcmpl-03dcd22c-1c68-4913-8c8b-14176df7d0d2",
+        "created": 1797218395,
+        "model": "gpt-5.4",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Goodbye!",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 4495,
+          "total_tokens": 4502,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 4352,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 8.221373667009175,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 19,
+      "timestamp": "2026-12-13T22:19:56.785862",
+      "cost": 0.00009135,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 1109
+      },
+      "raw_data": {
+        "id": "chatcmpl-EuqtQ9VJ1y5STn8gDS4MQ8GRrERrM",
+        "created": 1797218396,
+        "model": "gpt-4o-mini-2024-07-18",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "###STOP###",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 1109,
+          "total_tokens": 1112,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 1024,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "metadata": null,
+        "moderation": null,
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": 0,
+  "seed": 670487,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "review": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "provider_session_id": null,
+  "policy": "# Retail agent policy\n\nAs a retail agent, you can help users:\n\n- **cancel or modify pending orders**\n- **return or exchange delivered orders**\n- **modify their default user address**\n- **provide information about their own profile, orders, and related products**\n\nAt the beginning of the conversation, you have to authenticate the user identity by locating their user id via email, or via name + zip code. This has to be done even when the user already provides the user id.\n\nOnce the user has been authenticated, you can provide the user with information about order, product, profile information, e.g. help the user look up order id.\n\nYou can only help one user per conversation (but you can handle multiple requests from the same user), and must deny any requests for tasks related to any other user.\n\nBefore taking any action that updates the database (cancel, modify, return, exchange), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n\nYou should not make up any information or knowledge or procedures not provided by the user or the tools, or give subjective recommendations or comments.\n\nYou should at most make one tool call at a time, and if you take a tool call, you should not respond to the user at the same time. If you respond to the user, you should not make a tool call at the same time.\n\nYou should deny user requests that are against this policy.\n\nYou should transfer the user to a human agent if and only if the request cannot be handled within the scope of your actions. To transfer, first make a tool call to transfer_to_human_agents, and then send the message 'YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.' to the user.\n\n## Domain basic\n\n- All times in the database are EST and 24 hour based. For example \"02:30:00\" means 2:30 AM EST.\n\n### User\n\nEach user has a profile containing:\n\n- unique user id\n- email\n- default address\n- payment methods.\n\nThere are three types of payment methods: **gift card**, **paypal account**, **credit card**.\n\n### Product\n\nOur retail store has 50 types of products.\n\nFor each **type of product**, there are **variant items** of different **options**.\n\nFor example, for a 't-shirt' product, there could be a variant item with option 'color blue size M', and another variant item with option 'color red size L'.\n\nEach product has the following attributes:\n\n- unique product id\n- name\n- list of variants\n\nEach variant item has the following attributes:\n\n- unique item id\n- information about the value of the product options for this item.\n- availability\n- price\n\nNote: Product ID and Item ID have no relations and should not be confused!\n\n### Order\n\nEach order has the following attributes:\n\n- unique order id\n- user id\n- address\n- items ordered\n- status\n- fullfilments info (tracking id and item ids)\n- payment history\n\nThe status of an order can be: **pending**, **processed**, **delivered**, or **cancelled**.\n\nOrders can have other optional attributes based on the actions that have been taken (cancellation reason, which items have been exchanged, what was the exchane price difference etc)\n\n## Generic action rules\n\nGenerally, you can only take action on pending or delivered orders.\n\nExchange or modify order tools can only be called once per order. Be sure that all items to be changed are collected into a list before making the tool call!!!\n\n## Cancel pending order\n\nAn order can only be cancelled if its status is 'pending', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the reason (either 'no longer needed' or 'ordered by mistake') for cancellation. Other reasons are not acceptable.\n\nAfter user confirmation, the order status will be changed to 'cancelled', and the total will be refunded via the original payment method immediately if it is gift card, otherwise in 5 to 7 business days.\n\n## Modify pending order\n\nAn order can only be modified if its status is 'pending', and you should check its status before taking the action.\n\nFor a pending order, you can take actions to modify its shipping address, payment method, or product item options, but nothing else.\n\n### Modify payment\n\nThe user can only choose a single payment method different from the original payment method.\n\nIf the user wants the modify the payment method to gift card, it must have enough balance to cover the total amount.\n\nAfter user confirmation, the order status will be kept as 'pending'. The original payment method will be refunded immediately if it is a gift card, otherwise it will be refunded within 5 to 7 business days.\n\n### Modify items\n\nThis action can only be called once, and will change the order status to 'pending (items modifed)'. The agent will not be able to modify or cancel the order anymore. So you must confirm all the details are correct and be cautious before taking this action. In particular, remember to remind the customer to confirm they have provided all the items they want to modify.\n\nFor a pending order, each item can be modified to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\n## Return delivered order\n\nAn order can only be returned if its status is 'delivered', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the list of items to be returned.\n\nThe user needs to provide a payment method to receive the refund.\n\nThe refund must either go to the original payment method, or an existing gift card.\n\nAfter user confirmation, the order status will be changed to 'return requested', and the user will receive an email regarding how to return items.\n\n## Exchange delivered order\n\nAn order can only be exchanged if its status is 'delivered', and you should check its status before taking the action. In particular, remember to remind the customer to confirm they have provided all items to be exchanged.\n\nFor a delivered order, each item can be exchanged to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\nAfter user confirmation, the order status will be changed to 'exchange requested', and the user will receive an email regarding how to return items. There is no need to place a new order.\n",
+  "effect_timeline": null
+}

@@ -1,0 +1,82 @@
+% Requires \usepackage{booktabs} in the document preamble.
+\subsection{$\tau$-bench Retail Workload}
+\label{sec:tau-retail-workload}
+
+We evaluated tool caching on 114 retail tasks from $\tau$-bench. The
+tasks involve customer identification, product and order lookups, and
+operations such as returns, exchanges, and order modifications. Each
+task starts from the database state specified by the benchmark. We
+collected one tool-call trace per task using the $\tau$-bench reference
+agent with GPT-5.4 and a simulated customer with GPT-4o-mini.
+
+We replayed the recorded calls through the Jac/byLLM runtime cache while
+retaining the original Python retail tools for backend execution. The
+adapter supplies read and write dependencies for those tools. An order
+lookup, for example, depends on the requested order ID. A write to that
+order can invalidate its cached lookup while preserving cached lookups
+for other orders. In the shared-catalog condition, catalog reads can
+reuse results across tasks when the catalog contents match. Customer
+and order entries are scoped to the current task.
+
+\subsection{$\tau$-bench Retail Results}
+\label{sec:tau-retail-results}
+
+We evaluated four policies on the same ordered tool-call traces: no
+cache, clear-on-write, dependency-aware caching within a task, and
+dependency-aware caching with a shared catalog. All policies returned
+identical tool replies and final database states.
+
+\begin{table}[t]
+  \centering
+  \caption{Backend executions across 114 retail tasks. Reduction is
+    relative to the uncached replay.}
+  \label{tab:tau-retail-backend-calls}
+  \begin{tabular}{lrrr}
+    \toprule
+    Policy & Calls & Hits & Reduction \\
+    \midrule
+    No cache & 743 & 0 & 0.0\% \\
+    Clear-on-write & 739 & 4 & 0.5\% \\
+    Dependency-aware & 734 & 9 & 1.2\% \\
+    Shared catalog & 673 & 70 & 9.4\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:tau-retail-backend-calls} shows that within-task
+dependency tracking saved five additional backend executions compared
+with clear-on-write. In one task, the agent looked up an order, made a
+return on a different order, and then looked up the first order again.
+Dependency-aware caching retained the first lookup. In another task,
+editing the same order changed its line items, payment history, and
+status. The next lookup fetched the updated result. Sharing catalog
+entries saved 61 additional executions across tasks, for a total
+reduction of 70 of 743 executions (9.4\%).
+
+\begin{table}[t]
+  \centering
+  \caption{Summed tool dispatch time per complete retail replay,
+    measured over three runs per policy on the local backend.
+    Times are in milliseconds.}
+  \label{tab:tau-retail-dispatch-time}
+  \begin{tabular}{lrr}
+    \toprule
+    Policy & Median & Min--max \\
+    \midrule
+    No cache & 176.9 & 174.9--199.4 \\
+    Clear-on-write & 269.1 & 252.3--286.9 \\
+    Dependency-aware & 261.8 & 250.7--262.7 \\
+    Shared catalog & 337.4 & 329.7--359.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:tau-retail-dispatch-time} reports the sum of per-call wall
+times over all 114 tasks. The measurement includes dispatch, backend
+execution on misses, and, where enabled, the Jac subprocess round trip
+and catalog hashing. It excludes model calls, task initialization, cache
+reset, grading, and report generation. The shared-catalog condition
+reduced backend executions but took 1.91$\times$ the median dispatch
+time of the uncached replay. The local Python backend makes these
+lookups inexpensive relative to the adapter and cache overhead. These
+measurements characterize this implementation on the local replay.

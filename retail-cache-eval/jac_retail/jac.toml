@@ -1,0 +1,9 @@
+[project]
+name = "tau-retail-jac"
+version = "0.1.0"
+
+[byllm.model]
+default_model = "openai/gpt-4o-mini"
+
+[dev]
+jaclang_source = "../../jac"

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inferring Tool Execution Location</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e5ebf0;font-family:Arial,sans-serif;color:#00274c}
+.slide{container-type:inline-size;max-width:1600px;width:100%;aspect-ratio:16/9;margin:auto;background:#fff}
+header{height:10.7cqw;background:#00274c;border-bottom:.52cqw solid #ffcb05;padding:1.1cqw 2.65cqw;color:white}
+.eyebrow{font-size:1.35cqw;font-weight:700;color:#ffcb05;margin:0 0 1.2cqw}
+h1{font-size:3.35cqw;margin:0}
+main{padding:2.2cqw 3.45cqw 0}
+p{margin:0}
+.subtitle{font-size:1.82cqw;color:#4d6074;margin-bottom:2.5cqw}
+.row{display:grid;grid-template-columns:1.12fr .13fr .95fr .13fr 1.12fr;align-items:center}
+.card{background:#ebf0f4;border-radius:2.2cqw;box-shadow:0 .19cqw .32cqw #0004;text-align:center;padding:1.35cqw 1cqw;min-height:12.2cqw}
+h2{margin:0 0 1.15cqw;font-size:2cqw}
+.card p{font-size:1.49cqw;line-height:1.35}
+code{font-family:Consolas,monospace}
+.navy{background:#00274c;color:white}
+.maize{background:#ffcb05}
+.arrow{height:1.65cqw;background:#00274c;clip-path:polygon(0 40%,64% 40%,64% 0,100% 50%,64% 100%,64% 60%,0 60%)}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:3.05cqw}
+.labels .card{min-height:9.15cqw;padding:1.1cqw .8cqw}
+.labels h2{margin-bottom:.65cqw}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;margin:1.7cqw 0 2cqw}
+.notes section{border-left:.56cqw solid #ffcb05;padding-left:1.15cqw;font-size:1.33cqw;line-height:1.5;color:#4d6074}
+.notes h2{color:#00274c;font-size:1.75cqw;margin:0 0 .18cqw}
+footer{padding:.75cqw 1.65cqw;background:#ebf0f4;font-size:1.65cqw;font-weight:bold}
+.controls{display:flex;gap:.75rem;justify-content:center;padding:.8rem}
+button{font:inherit;border:1px solid #00274c;background:#fff;color:#00274c;border-radius:.3rem;padding:.35rem .7rem;cursor:pointer}
+@media print{@page{size:16in 9in;margin:0}.controls{display:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<article class="slide" aria-label="Compiler implementation slide">
+<header>
+<p class="eyebrow" contenteditable="true">COMPILER IMPLEMENTATION</p>
+<h1 contenteditable="true">Inferring Tool Execution Location</h1>
+</header>
+<main>
+<p class="subtitle" contenteditable="true">ToolUsagePass inspects registered tool implementations at compile time.</p>
+<div class="row">
+<section class="card">
+<h2 contenteditable="true">Tool registration</h2>
+<p contenteditable="true"><code>by model(tools=[lookup])</code></p>
+</section>
+<div class="arrow" aria-hidden="true"></div>
+<section class="card navy">
+<h2 contenteditable="true">ToolUsagePass</h2>
+<p contenteditable="true">Resolve registered tools<br>Follow statically resolved Jac calls</p>
+</section>
+<div class="arrow" aria-hidden="true"></div>
+<section class="card maize">
+<h2 contenteditable="true">Location metadata</h2>
+<p contenteditable="true"><code>location = external_api</code><br><code>location_source = inferred</code></p>
+</section>
+</div>
+<div class="labels">
+<section class="card">
+<h2 contenteditable="true">local</h2>
+<p contenteditable="true">Simple computation and<br>calls resolved as local</p>
+</section>
+<section class="card">
+<h2 contenteditable="true">external_api</h2>
+<p contenteditable="true">Recognized HTTP call<br>such as <code>requests.get</code></p>
+</section>
+<section class="card">
+<h2 contenteditable="true">unknown</h2>
+<p contenteditable="true">Opaque implementation<br>or unresolved dispatch</p>
+</section>
+</div>
+<div class="notes">
+<section><h2 contenteditable="true">Author override</h2><p contenteditable="true"><code>@tool_location</code> supplies an explicit location.</p></section>
+<section><h2 contenteditable="true">Cache validity</h2><p contenteditable="true">Remote reads need a reliable freshness check.</p></section>
+</div>
+<footer contenteditable="true">The compiler records location and read/write effects separately.</footer>
+</main>
+</article>
+<div class="controls">
+<button type="button" id="save">Download edited slide</button>
+<button type="button" onclick="print()">Print slide</button>
+</div>
+<script>
+document.getElementById("save").addEventListener("click", () => {
+  const html = new Blob(["<!doctype html>\n", document.documentElement.outerHTML], {type:"text/html"});
+  const url = URL.createObjectURL(html);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "tool-location-inference.html";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</html>

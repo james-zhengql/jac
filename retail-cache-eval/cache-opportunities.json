@@ -1,0 +1,549 @@
+{
+  "expected_tasks": 114,
+  "missing_task_ids": [],
+  "completed_tasks": 114,
+  "graded_tasks": 114,
+  "full_score_tasks": 64,
+  "mean_score": 0.5614035087719298,
+  "scores_by_task": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 0.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 0.0,
+    "17": 1.0,
+    "18": 1.0,
+    "19": 1.0,
+    "20": 1.0,
+    "21": 0.0,
+    "22": 0.0,
+    "23": 1.0,
+    "24": 1.0,
+    "25": 1.0,
+    "26": 0.0,
+    "27": 0.0,
+    "28": 1.0,
+    "29": 0.0,
+    "30": 0.0,
+    "31": 0.0,
+    "32": 0.0,
+    "33": 0.0,
+    "34": 0.0,
+    "35": 0.0,
+    "36": 1.0,
+    "37": 0.0,
+    "38": 1.0,
+    "39": 0.0,
+    "40": 1.0,
+    "41": 0.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0,
+    "45": 0.0,
+    "46": 1.0,
+    "47": 1.0,
+    "48": 1.0,
+    "49": 1.0,
+    "50": 1.0,
+    "51": 1.0,
+    "52": 1.0,
+    "53": 1.0,
+    "54": 0.0,
+    "55": 1.0,
+    "56": 1.0,
+    "57": 1.0,
+    "58": 1.0,
+    "59": 0.0,
+    "60": 1.0,
+    "61": 1.0,
+    "62": 1.0,
+    "63": 1.0,
+    "64": 0.0,
+    "65": 1.0,
+    "66": 1.0,
+    "67": 0.0,
+    "68": 1.0,
+    "69": 1.0,
+    "70": 1.0,
+    "71": 0.0,
+    "72": 0.0,
+    "73": 1.0,
+    "74": 0.0,
+    "75": 1.0,
+    "76": 0.0,
+    "77": 1.0,
+    "78": 1.0,
+    "79": 0.0,
+    "80": 1.0,
+    "81": 0.0,
+    "82": 1.0,
+    "83": 0.0,
+    "84": 1.0,
+    "85": 1.0,
+    "86": 1.0,
+    "87": 0.0,
+    "88": 1.0,
+    "89": 1.0,
+    "90": 0.0,
+    "91": 0.0,
+    "92": 0.0,
+    "93": 1.0,
+    "94": 1.0,
+    "95": 0.0,
+    "96": 1.0,
+    "97": 0.0,
+    "98": 0.0,
+    "99": 0.0,
+    "100": 0.0,
+    "101": 0.0,
+    "102": 0.0,
+    "103": 0.0,
+    "104": 0.0,
+    "105": 0.0,
+    "106": 1.0,
+    "107": 0.0,
+    "108": 0.0,
+    "109": 0.0,
+    "110": 0.0,
+    "111": 0.0,
+    "112": 0.0,
+    "113": 1.0
+  },
+  "terminations": {
+    "user_stop": 114
+  },
+  "counts": {
+    "executed_calls": 743,
+    "read_calls": 581,
+    "successful_reads": 572,
+    "write_calls": 133,
+    "failed_reads": 9,
+    "failed_write_calls": 2,
+    "repeated_successful_reads": 10,
+    "same_result_after_disjoint_write": 5,
+    "same_result_without_write": 4,
+    "changed_after_possible_conflict": 1
+  },
+  "cross_task_catalog_candidates": {
+    "stable_keys": 23,
+    "additional_task_appearances": 61,
+    "keys": [
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "6817146515"
+        },
+        "task_count": 8
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "8310926033"
+        },
+        "task_count": 7
+      },
+      {
+        "tool": "list_all_product_types",
+        "arguments": {},
+        "task_count": 7
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "9523456873"
+        },
+        "task_count": 7
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "4760268021"
+        },
+        "task_count": 5
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "1808611083"
+        },
+        "task_count": 4
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "6066914160"
+        },
+        "task_count": 4
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "1968349452"
+        },
+        "task_count": 4
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "1656367028"
+        },
+        "task_count": 4
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "4768869376"
+        },
+        "task_count": 3
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "3821016478"
+        },
+        "task_count": 3
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "7363354090"
+        },
+        "task_count": 3
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "9924732112"
+        },
+        "task_count": 3
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "5426915165"
+        },
+        "task_count": 3
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "2524789262"
+        },
+        "task_count": 3
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "9783735446"
+        },
+        "task_count": 2
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "8560156827"
+        },
+        "task_count": 2
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "3377618313"
+        },
+        "task_count": 2
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "7765186836"
+        },
+        "task_count": 2
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "4794339885"
+        },
+        "task_count": 2
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "4896585277"
+        },
+        "task_count": 2
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "5149340237"
+        },
+        "task_count": 2
+      },
+      {
+        "tool": "get_product_details",
+        "arguments": {
+          "product_id": "8940227892"
+        },
+        "task_count": 2
+      }
+    ]
+  },
+  "observed_hit_candidates": {
+    "clear_on_write": 4,
+    "dependency_aware": 9,
+    "additional_after_disjoint_writes": 5,
+    "tasks_with_a_candidate": 7
+  },
+  "per_read_tool": {
+    "find_user_id_by_name_zip": {
+      "reads": 93
+    },
+    "get_user_details": {
+      "reads": 111,
+      "same_result_without_write": 3
+    },
+    "get_order_details": {
+      "reads": 252,
+      "same_result_after_disjoint_write": 5,
+      "changed_after_possible_conflict": 1,
+      "same_result_without_write": 1
+    },
+    "get_product_details": {
+      "reads": 88
+    },
+    "find_user_id_by_email": {
+      "reads": 27
+    },
+    "list_all_product_types": {
+      "reads": 7
+    },
+    "get_item_details": {
+      "reads": 3
+    }
+  },
+  "repeat_cases_by_task": [
+    {
+      "task": "74",
+      "tool": "get_order_details",
+      "arguments": {
+        "order_id": "#W3414433"
+      },
+      "category": "same_result_after_disjoint_write",
+      "changed_fields": [],
+      "intervening_calls": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W5166363",
+            "item_ids": [
+              "3334537816"
+            ],
+            "new_item_ids": [
+              "3265035808"
+            ],
+            "payment_method_id": "credit_card_4466831"
+          }
+        }
+      ]
+    },
+    {
+      "task": "89",
+      "tool": "get_user_details",
+      "arguments": {
+        "user_id": "raj_santos_9079"
+      },
+      "category": "same_result_without_write",
+      "changed_fields": [],
+      "intervening_calls": []
+    },
+    {
+      "task": "55",
+      "tool": "get_order_details",
+      "arguments": {
+        "order_id": "#W4597054"
+      },
+      "category": "same_result_after_disjoint_write",
+      "changed_fields": [],
+      "intervening_calls": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W4836353",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W7342738",
+            "reason": "no longer needed"
+          }
+        }
+      ]
+    },
+    {
+      "task": "55",
+      "tool": "get_order_details",
+      "arguments": {
+        "order_id": "#W7773202"
+      },
+      "category": "same_result_after_disjoint_write",
+      "changed_fields": [],
+      "intervening_calls": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W4836353",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W7342738",
+            "reason": "no longer needed"
+          }
+        }
+      ]
+    },
+    {
+      "task": "4",
+      "tool": "get_user_details",
+      "arguments": {
+        "user_id": "yusuf_rossi_9620"
+      },
+      "category": "same_result_without_write",
+      "changed_fields": [],
+      "intervening_calls": []
+    },
+    {
+      "task": "11",
+      "tool": "get_order_details",
+      "arguments": {
+        "order_id": "#W7387996"
+      },
+      "category": "same_result_after_disjoint_write",
+      "changed_fields": [],
+      "intervening_calls": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W5490111",
+            "item_ids": [
+              "4579334072",
+              "1421289881",
+              "6117189161",
+              "4947717507"
+            ],
+            "payment_method_id": "credit_card_3124723"
+          }
+        }
+      ]
+    },
+    {
+      "task": "104",
+      "tool": "get_order_details",
+      "arguments": {
+        "order_id": "#W4860251"
+      },
+      "category": "same_result_after_disjoint_write",
+      "changed_fields": [],
+      "intervening_calls": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W6239298",
+            "item_ids": [
+              "4900661478",
+              "3614853563"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W8660475",
+            "item_ids": [
+              "8479046075"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        }
+      ]
+    },
+    {
+      "task": "20",
+      "tool": "get_order_details",
+      "arguments": {
+        "order_id": "#W9911714"
+      },
+      "category": "changed_after_possible_conflict",
+      "changed_fields": [
+        "items",
+        "payment_history",
+        "status"
+      ],
+      "intervening_calls": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W9911714",
+            "item_ids": [
+              "2366567022",
+              "1340995114",
+              "9791469541",
+              "1763705424"
+            ],
+            "new_item_ids": [
+              "4579334072",
+              "1151293680",
+              "4107812777",
+              "2882812427"
+            ],
+            "payment_method_id": "gift_card_4332117"
+          }
+        }
+      ]
+    },
+    {
+      "task": "24",
+      "tool": "get_user_details",
+      "arguments": {
+        "user_id": "sofia_hernandez_5364"
+      },
+      "category": "same_result_without_write",
+      "changed_fields": [],
+      "intervening_calls": []
+    },
+    {
+      "task": "24",
+      "tool": "get_order_details",
+      "arguments": {
+        "order_id": "#W9609649"
+      },
+      "category": "same_result_without_write",
+      "changed_fields": [],
+      "intervening_calls": []
+    }
+  ],
+  "notes": [
+    "Exact tool name and canonical arguments within one task only.",
+    "Failed reads are excluded from reuse. Intervening write attempts count conservatively.",
+    "Disjoint cases use a conservative mapping inspected against the retail tool implementations.",
+    "These are observed opportunities on fixed traces, not results of running a cache."
+  ]
+}
