@@ -33,7 +33,6 @@ walker MTIRGenPass(CompilerPass) {
     def _extract_class_info(symbol: Symbol) -> ClassInfo | None;
     def _extract_function_info(nd: Ability) -> FunctionInfo;
     def _extract_method_info(nd: Ability, by_call: bool = False) -> MethodInfo;
-    def _get_scope_str(nd: UniScopeNode) -> str;
     def _extract_tools_from_expr(
         expr: Expr, scope: UniScopeNode
     ) -> list[FunctionInfo];
@@ -51,3 +50,5 @@ walker MTIRGenPass(CompilerPass) {
 
     def _register_archetype_light(nd: Archetype) -> None;
 }
+
+def mtir_scope_key(nd: UniScopeNode) -> str;

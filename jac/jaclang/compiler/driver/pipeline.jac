@@ -121,6 +121,7 @@ glob IR_LOADS: list[str] = [
          'jaclang.project.mobui_scope'
      ],
      ANALYSIS_LOADS: list[str] = [
+         'jaclang.compiler.passes.tool_usage_pass',
          'jaclang.compiler.field_semantics',
          'jaclang.compiler.passes.type_checker_pass',
          'jaclang.compiler.types.type_evaluator',

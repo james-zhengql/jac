@@ -36,7 +36,15 @@ impl Tool.__call__(*args: any, **kwargs: any) -> any {
         }
     }
     try {
-        return self.func(*args, **kwargs);
+        with cached_call(self, args, kwargs) as call {
+            if call is None {
+                return self.func(*args, **kwargs);
+            }
+            if not call.hit {
+                call.value = self.func(*args, **kwargs);
+            }
+            return call.value;
+        }
     } except Exception as e {
         logger.warning("Tool %s failed: %s", self.get_name(), e);
         return f"Tool error: {e}";

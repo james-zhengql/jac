@@ -335,7 +335,7 @@ impl MTIRGenPass._extract_method_info(
     );
 }
 
-impl MTIRGenPass._get_scope_str(nd: UniScopeNode) -> str {
+impl mtir_scope_key(nd: UniScopeNode) -> str {
     if isinstance(nd, Module) {
         mod_path = nd.loc.mod_path;
         if mod_path {
@@ -347,7 +347,7 @@ impl MTIRGenPass._get_scope_str(nd: UniScopeNode) -> str {
     }
     self_name = nd.scope_name;
     if nd.parent_scope and isinstance(nd.parent_scope, UniScopeNode) {
-        parent_scope_str = self._get_scope_str(nd.parent_scope);
+        parent_scope_str = mtir_scope_key(nd.parent_scope);
         return f"{parent_scope_str}.{self_name}";
     }
     return self_name;
@@ -439,7 +439,7 @@ impl MTIRGenPass._process_ability(nd: Ability) -> None {
             ret_str = type_to_str(func_info.return_type);
         }
     }
-    scope = self._get_scope_str(nd);
+    scope = mtir_scope_key(nd);
     self.prog.mtir_map[scope] = func_info;
     self._owned.append(scope);
 }
@@ -585,7 +585,7 @@ impl MTIRGenPass._register_archetype_light(nd: Archetype) -> None {
         base_classes=[],
         methods=methods
     );
-    scope = self._get_scope_str(nd);
+    scope = mtir_scope_key(nd);
     self.prog.mtir_map[scope] = class_info;
     self._owned.append(scope);
 }

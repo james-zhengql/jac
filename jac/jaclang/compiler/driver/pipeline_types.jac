@@ -12,6 +12,7 @@ enum AnalysisFact(StrEnum) {
     PLACED_IN = 'PlacedIn',
     SCOPE_CHILD = 'ScopeChild',
     SYM_OF = 'SymOf',
+    TOOL_USAGE = 'tool-usage',
     TYPE_OF = 'TypeOf',
     ACCESS_CHECKS = 'access-checks',
     CAPABILITY = 'capability',

@@ -42,7 +42,8 @@ obj Tool {
         params_desc: (dict[str, str] | None) = None,
         info: (Info | None) = None,
         serialize: bool = False,
-        timeout_sec: float | None = None;
+        timeout_sec: float | None = None,
+        usage: ToolUsageInfo | None = None;
 
     def postinit -> None;
     def __call__(*args: any, **kwargs: any) -> any;

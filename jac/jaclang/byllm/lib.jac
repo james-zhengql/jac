@@ -34,11 +34,22 @@ glob `by = JacRuntime.`by,
          'StreamEvent',
          'Text',
          'Tool',
+         'ToolCache',
+         'SQLiteToolVersions',
+         'file_version',
          'ToolCallResultMsg',
          'Video',
          'register_agent_callback',
          'register_llm_call_hook',
          'unregister_llm_call_hook',
          'dispatch_batch',
-         'mark_serialize'
+         'mark_serialize',
+         'tool_location',
+         'tool_effect'
      ];
+
+def:pub tool_location(location: str) -> any;
+
+def:pub tool_effect(
+    kind: str, reads: list[str] | None = None, writes: list[str] | None = None
+) -> any;
